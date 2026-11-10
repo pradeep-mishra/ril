@@ -2,14 +2,12 @@
 
 ## Checks
 
-- **Variants**, by an author, `.ril/docs/mockups/`: two or three throwaway variants of the screen, each labeled, behind one switcher; the lightest thing that renders, no tests; plain text for a text-only interface. Never ship them.
-- **Show them** in the person's browser through an approved tool, else say which file to open.
-- **Verify what you show**: screenshot each variant on its surface (`skills/ril/references/proof-kit.md`).
-- **Loop**, showing pictures or the page: revise and show again until "this is it". On "you decide": pick, say what, move on.
-- **Finish**: `ril decision log --stage design --decision "Look chosen: <their words>" --why "<why>"`; write the look into each visual scenario's criteria (`ril scenario update <id> --criterion "<text>"` once imported); save the chosen screenshot under `.ril/docs/mockups/chosen/` and name it in each visual scenario's feature map as what the real screen is compared against.
+- **Anchor**, by an author, `.ril/docs/mockups/`: 2-3 labeled variants of the central screen behind one switcher; the lightest thing that renders, no tests, never shipped. The chosen look goes into `design-language.md`.
+- **Each other screen** in `screens.md`, in that look: two options with its states, in one gallery shown in the person's browser through an approved tool, else say which file to open. Per screen: your pick and why, in a line; the person chooses or changes it in their words; revise only that screen until "this is it" or "you decide". A remark on the whole look goes into `design-language.md` and reshows pending screens.
+- **The person left the look to you**: same options, you pick each, nothing shown.
+- **Later screens** (new scenario, pivot, task): add to `screens.md`, repeat before the task is briefed.
+- **Finish** each screen, after a screenshot of each option on its surface (`skills/ril/references/proof-kit.md`): `ril decision log --stage design --decision "Look chosen: <screen>: <their words>" --why "<why>"`; save the screenshot under `.ril/docs/mockups/chosen/<screen>.png`, name it in its feature map as the real screen's reference, and write the look into its scenario's criteria (`ril scenario update <id> --criterion "<text>"` once imported). A chosen screen is frozen; changing it is a new pick here.
 
 ## Evidence required for done
 
-- The person said "this is it", or "you decide".
-- The chosen screenshot exists under `.ril/docs/mockups/chosen/`.
-- The criteria and feature maps name the chosen look and screenshot.
+- Every screen in `screens.md` has a chosen screenshot, named in a feature map and its scenario's criteria; the person said "this is it" or "you decide" for each, or left the look to you.
