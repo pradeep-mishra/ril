@@ -8,7 +8,7 @@
 - **Each task:**
   1. A tester writes the acceptance tests and shows the red run in the project (it builds), unit tests only, before any code.
   2. Commit with `--seal`, only after a tester whose reply is `done` with that red run.
-  3. An implementer makes them pass and runs `Run:`; real-app checks in it follow `skills/ril/references/proof-kit.md` rule 11.
+  3. An implementer makes them pass and runs `Run:`.
   4. Commit. Protected files changed, or a sealed test reported wrong: a fresh tester restores or corrects it (same acceptance, never loosened) and seals; the same implementer resumes.
   5. A task marked `Risk: high` in the tasks file (rails, security, money, data loss, concurrency, design.md's costly-bug places) gets a full review of its files now; others skip it.
   6. `ril unit set plan-<n>-t<k> --state built`.

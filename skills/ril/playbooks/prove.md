@@ -1,6 +1,6 @@
 # Prove
 
-Goal: every scenario proven on the real product at the current saved version, by a verifier that did not build it, with a kit shown to fail. Kit workers get `skills/ril/references/proof-kit.md` in `inputs`.
+Kit workers get `skills/ril/references/proof-kit.md` in `inputs`.
 
 ## Write the kit (design, before code)
 - An author writes `verify.md` and `.ril/docs/verification/feature-map/<id>.md` per scenario (set aside: its `Method:` line and why) from the spec and design.

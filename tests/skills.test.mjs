@@ -10,9 +10,9 @@ import { headings, helpGroups, readFile, repoRoot, rilCommandsIn } from './helpe
 
 // Structure only: the shape of the router, playbooks, worker files and templates, and that what they name exists. Wording is not pinned.
 const BUDGETS = {
-  'skills/ril/SKILL.md': 1121, 'skills/ril/playbooks/shape.md': 501, 'skills/ril/playbooks/design.md': 588, 'skills/ril/playbooks/accept.md': 190,
-  'skills/ril/playbooks/build.md': 663, 'skills/ril/playbooks/prove.md': 391, 'skills/ril/playbooks/prototype.md': 251, 'skills/ril/references/review.md': 360, 'skills/ril/references/design-sources.md': 85,
-  'skills/ril/references/proof-kit.md': 656, 'skills/ril/worker-rules.md': 424, 'agents/ril-agent.md': 50, 'principles.md': 75,
+  'skills/ril/SKILL.md': 1121, 'skills/ril/playbooks/shape.md': 580, 'skills/ril/playbooks/design.md': 630, 'skills/ril/playbooks/accept.md': 190,
+  'skills/ril/playbooks/build.md': 655, 'skills/ril/playbooks/prove.md': 364, 'skills/ril/playbooks/prototype.md': 257, 'skills/ril/references/review.md': 360, 'skills/ril/references/design-sources.md': 85,
+  'skills/ril/references/proof-kit.md': 633, 'skills/ril/worker-rules.md': 422, 'agents/ril-agent.md': 50, 'principles.md': 75,
 };
 const TEMPLATES = ['agent-brief', 'agent-report', 'spec', 'project-brief', 'feature-map', 'stop-report', 'verify', 'final-report'].map((n) => `templates/${n}.md`);
 const PLAYBOOKS = ['shape', 'design', 'accept', 'build', 'prove', 'prototype'].map((n) => `skills/ril/playbooks/${n}.md`);

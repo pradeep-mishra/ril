@@ -8,9 +8,10 @@
 - Intake, written by you, `.ril/docs/intake.md`: their words, preferences, your assumptions, what was cut and (autonomous) which stop-list actions are pre-approved.
 - A screen a person looks at: ask "shape every screen's look with me, or leave it to me?" Leave = the author picks.
 - Fewest scenarios that make it useful; the rest under `## Later`.
+- **Parts**, by an author, `.ril/docs/parts.md`: what a finished version needs, through each lens: getting it (install, first run, update, uninstall); every screen, command or endpoint; identity; data (migration, backup, privacy); failure (errors, offline, recovery); platform fit (icon, menus, shortcuts, OS conventions); interfaces (API spec, versioning); assets and copy; build (architecture, stack, design system, components); operation; docs. Grounded in 2-3 well-regarded products of the same kind. Each part `needed`, `not needed: <why>` or `later` (the person's yes).
 - An author writes `.ril/docs/spec.md` from `templates/spec.md`. Acceptance: each `### S<n>: <title>` has a Criterion a person checks by doing and seeing, and a Proof surface; what no run can show goes under `## Needs a person`; no placeholder.
 - `ril scenario import .ril/docs/spec.md --check`; problems go to a fresh author. Each Needs-a-person item: `ril gate park needs-<n> ...`, asked now.
-- Spec review, light (`skills/ril/references/review.md`).
+- Spec and parts review, light (`skills/ril/references/review.md`).
 - `ril scenario import .ril/docs/spec.md`, then `ril stage set design`.
 
 ## Existing repo
