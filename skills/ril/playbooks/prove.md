@@ -14,7 +14,7 @@ Kit workers get `skills/ril/references/proof-kit.md` in `inputs`.
 - Regression: a fresh verifier for that scenario records `failed`. Kit drift (a Doctor failure included): an author repairs it, then a new self-run. Stale test: the plan's tester.
 
 ## Verify (each plan, and accept)
-- At saved version V, first a full review of the running product.
+- At saved version V, after build's or accept's full review there; Verify itself starts none.
 - One fresh verifier per scenario (`--unit <scenario>`), given the spec, `verify.md`, its feature map and the reviewer's reply. The first runs the verify command twice, alone, and saves both outputs under `.ril/evidence/suite/<V>/`; red or a difference is its failed verdict and stops the rest; once green, the others run side by side, at most four, unless `verify.md` says its runs collide, and cite that output for `--checks`. Each runs every path in its map and the break-it pass (a costly promise: also one deliberate break in a throwaway copy that its check must catch), saves evidence, and records `ril ledger record <scenario> <V> <proven-<method>|failed|blocked> --evidence <file> --verifier <agent id> --review <clean|risks|none> --checks <n>`.
 
 ## Fix loop

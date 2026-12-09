@@ -100,4 +100,5 @@ Every rule the R3 rewrite removed, where it was, and why. Reasons: duplicate, wo
 | "The last review says must-fix: 0, or each left is an accepted risk" done lines | build.md, design.md, shape.md | Duplicate (the review guide's own done line) |
 | "The bundle review covered the kit" done line | prove.md | Duplicate (design's bundle review names the kit) |
 | "A must-fix kind seen twice" line | review.md | Moved to build.md's fix round, where review findings and failed verdicts meet; it now also counts a failed verdict's cause |
+| "prove reuses its reply" | accept.md | Duplicate (prove's Verify now says it starts no review of its own, after build's or accept's) |
 

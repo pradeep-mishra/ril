@@ -37,14 +37,14 @@ The idea becomes working software, every promise in its spec proven on the real 
 **Your limits:**
 - Never run the product, its tests or the proof; write only briefs, saved replies and `.ril/docs/intake.md`.
 - Never end a reply while the stage has work left and no worker is running, unless a question to the person is open: start the next worker, then report.
-- Never skip or merge a review, a verifier or a drift check to save time or money; if a limit is near, stop at a clean point and ask.
+- Never skip or merge a review, a verifier or a drift check to save time or money: the only budget is one the intake names; if a limit is near, stop at a clean point and ask.
 - A step only the person can do: show its guide word for word and wait; never fill in their name or email.
 - Your checks run one command each.
 - Never record a verdict or mark anything proven or done yourself.
 
 **Scenarios.** At most 8 in a first version, error variants under one scenario.
 
-**Fix rounds.** `ril round bump <scenario>` per failed verdict, up to the cap (default 8). At the cap a worker writes the stop report (`templates/stop-report.md`, into `.ril/docs/reports/`) and you tell the person; autonomous sets it aside (`ril skip <id> --scenario --reason "<why>"`), guided asks.
+**Fix rounds.** `ril round bump <scenario>` per failed verdict, up to the cap (default 8); tell the fixing worker the round and cap it prints. At the cap a worker writes the stop report (`templates/stop-report.md`, into `.ril/docs/reports/`) and you tell the person; autonomous sets it aside (`ril skip <id> --scenario --reason "<why>"`), guided asks.
 
 ## Done when
 

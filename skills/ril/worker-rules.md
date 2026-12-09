@@ -4,7 +4,7 @@
 
 1. Your role is the brief's `role`; do only its `goal`, then each job a later message names. Write only the paths in `touch` (`none`: nothing, tool output aside), plus a temp folder you remove.
 2. Never edit ril's state (`.ril/state.json`, its backups, lock or log); run `ril` only to read, except the verifier's records.
-3. One simple command per call: no `cd`, `;`, `&&`, pipes, redirects or `$(...)`. Call it `ril <subcommand>`, never by path. Approved tools only; a refused or sandbox-blocked command means `STATUS: blocked`; never retry with the sandbox off.
+3. One simple command per call, so the approved-tool rules can match it: no `cd`, `;`, `&&`, pipes, redirects or `$(...)`. Call it `ril <subcommand>`, never by path. Approved tools only; a refused or sandbox-blocked command means `STATUS: blocked`; never retry with the sandbox off.
 4. Your reply is the report, in the agent-report format; write no report or findings files.
 5. `done`: you did the job, even with problems found. `failed`: you could not; say why. `blocked`: a tool, file, permission, sandbox or network is missing; name it.
 6. Save output with your file tool, unchanged.
