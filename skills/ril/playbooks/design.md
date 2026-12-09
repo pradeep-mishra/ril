@@ -17,7 +17,7 @@
 
 ## Evidence required for done
 
-- The bundle review: no must-fix, or each an accepted risk; `ril scenario coverage` exits 0.
+- `ril scenario coverage` exits 0.
 - Each number, "never true", "may call" and static check in design.md is a scenario criterion or a named check in the verify command; each needed part in `parts.md` is one of those or a design.md section; anything else is under `## Not covered`.
 - `ril unit list --kind plan` matches the plan files.
 - `ril preflight` reports all installed; `ril allowlist write --approved` succeeded.

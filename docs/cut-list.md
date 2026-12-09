@@ -95,4 +95,9 @@ Every rule the R3 rewrite removed, where it was, and why. Reasons: duplicate, wo
 | "A recorded self-run" done line | prove.md | Enforced by a CLI rail: an untrusted kit accepts only a blocked result |
 | "No generated output" done line; `ril round bump` in the fix loop | build.md, prove.md | Duplicate (build Pilot and Review; the router's fix rounds) |
 | Report codes (I1 to I8, M3, M4) and the Run log date in the router | ril SKILL.md, review.md | Wording-level: they point at the baseline report, which the Run log already keeps |
+| "A seal followed every tester; the last commit reported no protected change" done line | build.md | Enforced by a CLI rail: `ril ledger record` refuses a proof when the protected files are unsealed or changed since the last seal |
+| "Each tester's reply shows its red run" done line | build.md | Duplicate (build step 2 seals only after the red run; the tester contract) |
+| "The last review says must-fix: 0, or each left is an accepted risk" done lines | build.md, design.md, shape.md | Duplicate (the review guide's own done line) |
+| "The bundle review covered the kit" done line | prove.md | Duplicate (design's bundle review names the kit) |
+| "A must-fix kind seen twice" line | review.md | Moved to build.md's fix round, where review findings and failed verdicts meet; it now also counts a failed verdict's cause |
 

@@ -14,12 +14,9 @@
   6. `ril unit set plan-<n>-t<k> --state built`.
 - **Plan close**, last task built: the implementer runs the verify command; a failure goes to the fix round, then it runs again; a third red: stop report, ask.
 - **Review**, build's adversarial review: ONE full review of the plan's whole diff since its start, after a green plan close (commit first), before the verifiers. It checks `git ls-files` for generated output; any found: fix `.gitignore`, `git rm -r --cached <path>`, commit.
-- **Fix round**, for review findings and failed verdicts. A code must-fix, or a failed verdict that needs code changes, goes to the implementer. The fix starts with a failing test; then commit and a fresh reviewer or verifier. A protected-file finding goes to the tester. After two failed fixes of one scenario: a fresh `fixer` with every reply.
+- **Fix round**, for review findings and failed verdicts. A code must-fix, or a failed verdict that needs code changes, goes to the implementer. The fix starts with a failing test; then commit and a fresh reviewer or verifier. A protected-file finding goes to the tester. A must-fix kind, or a failed verdict's cause, seen twice: a tester adds a verify-command check for it. After two failed fixes of one scenario: a fresh `fixer` with every reply.
 - **Scope.** A screen missing from `screens.md` goes through `skills/ril/playbooks/prototype.md` first. One file outside `touch` that no other task's `Files:` lists: add it, resume the implementer as in a fix round. More files, another scenario or a design change stops; a split adds a plan (`ril unit add`). Autonomous: the implementer changes the tasks, a fresh author the plan, decision logged. Guided: ask first.
 
 ## Evidence required for done
 - `ril unit list --kind task` shows every task `built`, or parked and replanned around.
-- Each tester's reply shows its red run, failing for the stated reason.
 - The plan close reply shows exit 0, a count above zero, and each design.md check that covers what is built.
-- A seal followed every tester; the last commit reported no protected change.
-- The last review says `must-fix: 0`, or each left is "Accepted risk for <id>" in `ril decision list`.

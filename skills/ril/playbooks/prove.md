@@ -18,11 +18,11 @@ Kit workers get `skills/ril/references/proof-kit.md` in `inputs`.
 - One fresh verifier per scenario (`--unit <scenario>`), given the spec, `verify.md`, its feature map and the reviewer's reply. The first runs the verify command twice, alone, and saves both outputs under `.ril/evidence/suite/<V>/`; red or a difference is its failed verdict and stops the rest; once green, the others run side by side, at most four, unless `verify.md` says its runs collide, and cite that output for `--checks`. Each runs every path in its map and the break-it pass (a costly promise: also one deliberate break in a throwaway copy that its check must catch), saves evidence, and records `ril ledger record <scenario> <V> <proven-<method>|failed|blocked> --evidence <file> --verifier <agent id> --review <clean|risks|none> --checks <n>`.
 
 ## Fix loop
-- `failed`: the fix round with the verdict and its commit (`skills/ril/playbooks/build.md`), a fresh reviewer, then Verify again for that scenario and each one whose tasks' `Files:` list a file the fix changed; another scenario's check gone red there is that scenario's failed verdict. Earlier proofs stand until accept proves every scenario again.
+- `failed`: the fix round with the verdict and its commit (`skills/ril/playbooks/build.md`), a fresh reviewer, then Verify again for that scenario and each one whose tasks' `Files:` list a file the fix changed; another scenario's check gone red there is that scenario's failed verdict. Earlier proofs stand until accept proves every scenario again. The failed scenario's next verifier also gets the failed reply and runs its repro first.
 - Failed self-run: weak check to a tester, wrong kit step to an author, a product that will not start to the fix round.
 - All proven or set aside: `ril unit set <id> --state verified --checkpoint <V>` for the plan and each task.
 
 ## Evidence required for done
-- `ril scenario coverage` exits 0; the bundle review covered the kit.
+- `ril scenario coverage` exits 0.
 - `ril ledger check` prints VERIFIED for each scenario at the version it was proven on, from its own verifier; the verify command is green at V.
 - The plan is `verified`.

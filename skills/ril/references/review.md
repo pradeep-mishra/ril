@@ -9,13 +9,13 @@ A fresh reviewer, never the author, attacks the artifact.
 
 ## Brief
 
-- `inputs`: the artifact and the spec only (the intake when it reviews the spec), never the author's reply or earlier reviews.
+- `inputs`: the artifact and the spec only (the intake when it reviews the spec), never the author's reply or earlier reviews; a LIGHT round 2 alone also gets round 1's must-fix findings and says of each: fixed or not.
 - `acceptance`: the LIGHT or FULL line verbatim; RESULT starts `must-fix: N, noted: M`.
 - Ask: Could this pass while the product is broken? What input, empty state, repeat or interruption breaks it? What promise is missed? Does each proof observe the criterion through the surface a person uses? What is too complex? Does any name hide what the thing holds or does? What would a person expect from a finished version that is missing? A visual surface: does it follow `.ril/docs/design-language.md` and pass the visual floor? Missing or ignored is must-fix. So is any added comment (worker rule 7).
 
 ## Rounds
 
-- Must-fix: code to the fix round in `skills/ril/playbooks/build.md`, documents to their author, resumed; then a fresh reviewer. A must-fix kind seen twice: a tester adds a verify-command check for it.
+- Must-fix: code to the fix round in `skills/ril/playbooks/build.md`, documents to their author, resumed; then a fresh reviewer.
 - At the cap: the rest goes to one more fix round or the author with the findings, which fixes or disputes each. Only a disputed must-fix becomes an accepted risk: log the decision "Accepted risk for <id>: <finding>", the dispute as its why, one per affected scenario. Tell the person; guided asks first (`ril gate park review-<unit> ...`).
 
 ## Evidence required for done
