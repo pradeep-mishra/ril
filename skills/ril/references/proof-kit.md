@@ -18,7 +18,7 @@ The label says how a scenario is observed, not what the product is. Drive every 
 
 ## Kit rules
 
-1. **Clean starting state**, defined by the kit (data stores, devices, accounts, settings, caches) and recreated every run. Never the person's data, real settings or home folder: use a throwaway one.
+1. **Clean starting state**, defined by the kit (data stores, devices, accounts, settings, caches) and recreated every run, each with its own folder, port and data so two can run at once; if they cannot, `verify.md` says so. Never the person's data, real settings or home folder: use a throwaway one.
 2. **Launch it as a person gets it**: built, installed or served as released, outside the project.
 3. **Doctor**: runs after a stop.
 4. **Drive every way a person can reach the feature**: no hidden route, internal call or state a person could not create.

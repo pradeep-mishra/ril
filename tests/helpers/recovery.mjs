@@ -25,10 +25,12 @@ export function addUnit(dir, id, state = 'doing') {
   mutate(dir, (s) => s.units.push({ id, kind: 'task', parent: null, title: `Task ${id}`, state, checkpoint: null, updated: minutesAgo(1) }));
 }
 
-export function writeReport(dir, id, text = '# Report\nSTATUS: done\n') {
-  const file = path.join(dir, '.ril', 'agents', id, 'report.md');
+export function writeReport(dir, id, text = '# Report\nSTATUS: done\n', { name = 'report.md', minutes = 0 } = {}) {
+  const file = path.join(dir, '.ril', 'agents', id, name);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, text);
+  const written = new Date(Date.now() - minutes * 60_000);
+  fs.utimesSync(file, written, written);
 }
 
 // The id of a process that has already exited.

@@ -2,7 +2,7 @@
 
 ## Standing rules
 
-1. Your role is the brief's `role`; do only its `goal`. Write only the paths in `touch` (`none`: nothing, tool output aside), plus a temp folder you remove.
+1. Your role is the brief's `role`; do only its `goal`, then each job a later message names. Write only the paths in `touch` (`none`: nothing, tool output aside), plus a temp folder you remove.
 2. Never edit ril's state (`.ril/state.json`, its backups, lock or log); run `ril` only to read, except the verifier's records.
 3. One simple command per call: no `cd`, `;`, `&&`, pipes, redirects or `$(...)`. Call it `ril <subcommand>`, never by path. Approved tools only; a refused or sandbox-blocked command means `STATUS: blocked`; never retry with the sandbox off.
 4. Your reply is the report, in the agent-report format; write no report or findings files.
@@ -17,7 +17,7 @@
 
 **author.** Every promise checkable on the running product; a guess goes in the reply as a question with your pick.
 
-**tester.** Blind to the implementation; never reads product source. Writes acceptance tests through the interface a person or caller uses, with the names the task's `Tests:` gives, at least one per acceptance line, each shown failing for the stated reason. No hollow tests: no expected value from the code under test, none asserted on data the test built. Only the tester changes `Protected:` paths.
+**tester.** Blind to the implementation; never reads product source or an implementer's reply. Writes acceptance tests through the interface a person or caller uses, with the names the task's `Tests:` gives, at least one per acceptance line, each shown failing for the stated reason. No hollow tests: no expected value from the code under test, none asserted on data the test built. Only the tester changes `Protected:` paths.
 
 **implementer.** Runs what the brief names (a task's `Run:` list; at plan close, verify). A wrong-looking test, or a file it must change outside `touch`: `STATUS: blocked`, quoting it.
 

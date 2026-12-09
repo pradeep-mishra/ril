@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { load } from '../lib/store.mjs';
-import { addAgent, agent } from './helpers/recovery.mjs';
+import { addAgent, agent, writeReport } from './helpers/recovery.mjs';
 import { ril } from './helpers/ril.mjs';
 import { addScenario, fails, fixture, lines, ok, register, withRepo, writeBrief } from './helpers/repo.mjs';
 
@@ -121,5 +121,17 @@ test('doctor stops a registered agent after 5 minutes as never started; an old r
     assert.deepEqual(['A1', 'A2', 'A3'].map((id) => agent(dir, id).state), ['stopped', 'registered', 'running']);
     ok(dir, 'doctor', '--fix', '--new-session');
     assert.deepEqual(['A1', 'A2'].map((id) => agent(dir, id).result), ['never started', 'never started']);
+  });
+});
+
+test('a resumed agent is still working until it writes a new report', () => {
+  withRepo((dir) => {
+    addAgent(dir, 'A1', { unit: 'U9', minutes: 5 });
+    writeReport(dir, 'A1', undefined, { minutes: 20 });
+    ok(dir, 'doctor', '--fix');
+    assert.equal(agent(dir, 'A1').state, 'running', 'the report from before the resume does not finish it');
+    writeReport(dir, 'A1', undefined, { name: 'report-2.md' });
+    ok(dir, 'doctor', '--fix');
+    assert.equal(agent(dir, 'A1').state, 'done');
   });
 });

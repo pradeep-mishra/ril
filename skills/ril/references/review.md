@@ -15,8 +15,8 @@ A fresh reviewer, never the author, attacks the artifact.
 
 ## Rounds
 
-- Must-fix: code to the fix round in `skills/ril/playbooks/build.md`, documents to a fresh author; then a fresh reviewer. A must-fix kind seen twice: a tester adds a verify-command check for it.
-- At the cap: the rest goes to one more fix round or fresh author with the findings, which fixes or disputes each. Only a disputed must-fix becomes an accepted risk: log the decision "Accepted risk for <id>: <finding>", the dispute as its why, one per affected scenario. Tell the person; guided asks first (`ril gate park review-<unit> ...`).
+- Must-fix: code to the fix round in `skills/ril/playbooks/build.md`, documents to their author, resumed; then a fresh reviewer. A must-fix kind seen twice: a tester adds a verify-command check for it.
+- At the cap: the rest goes to one more fix round or the author with the findings, which fixes or disputes each. Only a disputed must-fix becomes an accepted risk: log the decision "Accepted risk for <id>: <finding>", the dispute as its why, one per affected scenario. Tell the person; guided asks first (`ril gate park review-<unit> ...`).
 
 ## Evidence required for done
 
