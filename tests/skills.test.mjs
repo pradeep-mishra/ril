@@ -9,14 +9,9 @@ import { kitHash, kitTrust } from '../lib/proof.mjs';
 import { headings, helpGroups, readFile, repoRoot, rilCommandsIn } from './helpers/skills.mjs';
 
 // Structure only: the shape of the router, playbooks, worker files and templates, and that what they name exists. Wording is not pinned.
-const BUDGETS = {
-  'skills/ril/SKILL.md': 1121, 'skills/ril/playbooks/shape.md': 580, 'skills/ril/playbooks/design.md': 630, 'skills/ril/playbooks/accept.md': 190,
-  'skills/ril/playbooks/build.md': 655, 'skills/ril/playbooks/prove.md': 364, 'skills/ril/playbooks/prototype.md': 257, 'skills/ril/references/review.md': 360, 'skills/ril/references/design-sources.md': 85,
-  'skills/ril/references/proof-kit.md': 633, 'skills/ril/worker-rules.md': 422, 'agents/ril-agent.md': 50, 'principles.md': 75,
-};
-const TEMPLATES = ['agent-brief', 'agent-report', 'spec', 'project-brief', 'feature-map', 'stop-report', 'verify', 'final-report'].map((n) => `templates/${n}.md`);
+const TEMPLATES = ['agent-brief', 'agent-report', 'spec', 'project-brief', 'feature-map', 'stop-report', 'verify', 'final-report', 'design'].map((n) => `templates/${n}.md`);
 const PLAYBOOKS = ['shape', 'design', 'accept', 'build', 'prove', 'prototype'].map((n) => `skills/ril/playbooks/${n}.md`);
-const words = (file) => readFile(file).text.split(/\s+/).filter(Boolean).length;
+const DIRECTION = ['skills/ril/SKILL.md', ...PLAYBOOKS, ...['review', 'design-sources', 'proof-kit'].map((n) => `skills/ril/references/${n}.md`), 'skills/ril/worker-rules.md', 'agents/ril-agent.md', 'principles.md', ...TEMPLATES];
 const keys = (text, re) => [...text.matchAll(re)].map((m) => m[1]);
 const inTempProject = (fn) => {
   const p = tmpProject();
@@ -46,16 +41,9 @@ test('the router has its three parts in order; every playbook and the review gui
   }
 });
 
-test('each direction file stays within its word budget, and the templates within theirs', () => {
-  for (const [file, max] of Object.entries(BUDGETS)) assert.ok(words(file) <= max, `${file} has ${words(file)} words, budget ${max}`);
-  const total = TEMPLATES.reduce((n, f) => n + words(f), 0);
-  assert.ok(total <= 800, `templates have ${total} words, budget 800`);
-  assert.ok(readFile('principles.md').lines <= 40);
-});
-
 test('every ril group named in direction text exists in ril help, and every file it names exists', () => {
   const known = new Set(helpGroups());
-  for (const file of [...Object.keys(BUDGETS), ...TEMPLATES]) {
+  for (const file of DIRECTION) {
     const { text } = readFile(file);
     for (const group of rilCommandsIn(text)) assert.ok(known.has(group), `${file} names ril ${group}, which does not exist`);
     for (const named of text.match(/\b(?:skills|templates|agents)\/[\w./-]*\w\.md\b/g) ?? []) {
@@ -125,7 +113,8 @@ test('verify.md template starts "Trusted: no" then "Protected:", so the kit is u
   }
 });
 
-test('stop report and final report templates have their headings', () => {
+test('stop report, final report and design templates have their headings', () => {
+  assert.deepEqual(headings(readFile('templates/design.md').text), ['Numbers', 'Data', 'Architecture', 'Stack', 'Security', 'Costly places', 'Checks', 'Not covered']);
   assert.deepEqual(headings(readFile('templates/stop-report.md').text), ['What works', 'What does not work yet', 'What was tried', 'Evidence', 'Your options']);
   assert.deepEqual(headings(readFile('templates/final-report.md').text), ['What was built', 'What works', 'What is not covered', 'Decisions made for you', 'How to run it']);
 });

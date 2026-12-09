@@ -20,7 +20,6 @@
 ## Evidence required for done
 - `ril unit list --kind task` shows every task `built`, or parked and replanned around.
 - Each tester's reply shows its red run, failing for the stated reason.
-- The plan close reply shows exit 0 and a count above zero.
+- The plan close reply shows exit 0, a count above zero, and each design.md check that covers what is built.
 - A seal followed every tester; the last commit reported no protected change.
 - The last review says `must-fix: 0`, or each left is "Accepted risk for <id>" in `ril decision list`.
-- `git ls-files` lists no generated output.

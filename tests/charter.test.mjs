@@ -6,8 +6,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-// The owner's charter in numbers. CHARTER.md states the targets; tests/charter-budget.json holds today's
-// ceilings (at or above the targets) and each test below fails when a measured value is above its ceiling.
+// The owner's charter in numbers. tests/charter-budget.json holds one limit per measure, and each test below
+// fails when a measured value is above its limit.
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const budget = JSON.parse(fs.readFileSync(path.join(repoRoot, 'tests', 'charter-budget.json'), 'utf8'));
 
@@ -57,26 +57,21 @@ const measure = {
   testLines: (root) => sumLines(walk(path.join(root, 'tests')).filter((f) => f.endsWith('.mjs'))),
   agentCount: (root) => fs.readdirSync(path.join(root, 'agents')).filter((n) => n.endsWith('.md')).length,
 };
-const TARGETS = { skillCount: 1, directionWords: 6115, bannedTermHits: 0, prosePins: 0, engineLines: 2500, commandGroups: 18, testLines: 4000, agentCount: 1 };
 
-// Returns the failure message when the measured value is above the ceiling, else null.
-const overCeiling = (key, measured, ceiling) => (measured > ceiling ? `${key} is ${measured}, above its ceiling ${ceiling} (target ${TARGETS[key]})` : null);
+// Returns the failure message when the measured value is above the limit, else null.
+const overLimit = (key, measured, limit) => (measured > limit ? `${key} is ${measured}, above its limit ${limit}` : null);
 
-test('the budget lists every key with a numeric ceiling and the charter target', () => {
+test('the budget lists every measure with a whole-number limit, and CHARTER.md states the same direction-word limit', () => {
   assert.deepEqual(Object.keys(budget).sort(), Object.keys(measure).sort());
-  for (const [key, entry] of Object.entries(budget)) {
-    assert.ok(Number.isInteger(entry.ceiling) && entry.ceiling >= 0, `${key} has no ceiling`);
-    assert.equal(entry.target, TARGETS[key], `${key} target is the charter's number`);
-  }
+  for (const [key, limit] of Object.entries(budget)) assert.ok(Number.isInteger(limit) && limit >= 0, `${key} has no limit`);
+  assert.ok(fs.readFileSync(path.join(repoRoot, 'CHARTER.md'), 'utf8').includes(`at most ${budget.directionWords.toLocaleString('en-US')}.`), 'CHARTER.md and the budget disagree on direction words');
 });
 
 for (const key of Object.keys(measure)) {
-  test(`ceiling: ${key}`, (t) => {
-    const entry = budget[key];
-    assert.ok(entry, `tests/charter-budget.json has no ${key}`);
+  test(`limit: ${key}`, (t) => {
     const measured = measure[key](repoRoot);
-    t.diagnostic(`${key}: measured ${measured}, ceiling ${entry.ceiling}, target ${entry.target}${measured > entry.target ? ` (${measured - entry.target} above target)` : ''}`);
-    const failure = overCeiling(key, measured, entry.ceiling);
+    t.diagnostic(`${key}: measured ${measured}, limit ${budget[key]}`);
+    const failure = overLimit(key, measured, budget[key]);
     assert.ok(failure === null, failure);
   });
 }
@@ -112,7 +107,7 @@ test('every file under lib/, bin/ and tests/ is at most 300 lines, and there are
 // Names built from fragments so this file never contains them.
 const FORBIDDEN = [['ps', 'tack'], ['pot', 'eto'], ['super', 'powers']].map((parts) => parts.join(''));
 const namesIn = (text) => FORBIDDEN.filter((name) => text.toLowerCase().includes(name));
-const SHIPPED = ['skills', 'agents', 'templates', 'examples', 'principles.md', 'lib', 'bin', 'README.md', 'docs/decisions.md', 'CHARTER.md'];
+const SHIPPED = ['skills', 'agents', 'templates', 'principles.md', 'lib', 'bin', 'README.md', 'docs/decisions.md', 'CHARTER.md'];
 
 test('no tracked shipped file names another plugin or product', () => {
   const r = spawnSync('git', ['ls-files', '-z', '--', ...SHIPPED], { cwd: repoRoot, encoding: 'utf8' });
@@ -123,9 +118,9 @@ test('no tracked shipped file names another plugin or product', () => {
   assert.deepEqual(hits, []);
 });
 
-test('the checks can fail: ceilings, banned terms, prose pins, file sizes and names', () => {
-  assert.equal(overCeiling('skillCount', 8, 8), null);
-  assert.match(overCeiling('skillCount', 9, 8), /skillCount is 9, above its ceiling 8/);
+test('the checks can fail: limits, banned terms, prose pins, file sizes and names', () => {
+  assert.equal(overLimit('skillCount', 8, 8), null);
+  assert.match(overLimit('skillCount', 9, 8), /skillCount is 9, above its limit 8/);
   assert.equal(bannedHits('Run npm test, then NPM again; transcripts. keep scripts.test and pip, not pipeline.'), 4);
   assert.equal(bannedHits('uses node_modules/.bin/x and Node.js or JavaScript; a pipe, a react to it, go build'), 6);
   assert.equal(pinCount("assert.match(a, /x/);\nassert.doesNotMatch(a, /y/);\nhas(a, ['z'], 'f');\nknown.has(g);\nassert.ok(a);"), 3);

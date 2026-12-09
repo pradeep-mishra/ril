@@ -1,4 +1,4 @@
-<!-- Agent brief, at most 60 lines: "field:" lines, list fields take "- " items, paths not pasted text; `ril: ril`, never a path. Delete this line. -->
+<!-- `ril: ril`, never a path. Delete this line. -->
 role: <author|tester|implementer|reviewer|verifier|fixer>
 unit: <the plan, task, scenario or stage>
 goal: <one line: the outcome>

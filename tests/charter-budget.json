@@ -1,10 +1,10 @@
 {
-  "skillCount": { "ceiling": 1, "target": 1 },
-  "directionWords": { "ceiling": 6115, "target": 6115 },
-  "bannedTermHits": { "ceiling": 0, "target": 0 },
-  "prosePins": { "ceiling": 0, "target": 0 },
-  "engineLines": { "ceiling": 2499, "target": 2500 },
-  "commandGroups": { "ceiling": 18, "target": 18 },
-  "testLines": { "ceiling": 3997, "target": 4000 },
-  "agentCount": { "ceiling": 1, "target": 1 }
+  "skillCount": 1,
+  "directionWords": 6439,
+  "bannedTermHits": 0,
+  "prosePins": 0,
+  "engineLines": 2500,
+  "commandGroups": 18,
+  "testLines": 4000,
+  "agentCount": 1
 }

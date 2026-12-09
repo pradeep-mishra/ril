@@ -22,15 +22,15 @@ The label says how a scenario is observed, not what the product is. Drive every 
 2. **Launch it as a person gets it**: built, installed or served as released, outside the project.
 3. **Doctor**: runs after a stop.
 4. **Drive every way a person can reach the feature**: no hidden route, internal call or state a person could not create.
-5. **Evidence is what was observed**: verbatim, never tidied or retyped, non-empty, under `.ril/evidence/<id>/<saved version>/`. Zero checks or a gap is never a pass.
+5. **Evidence is what was observed**: verbatim, never tidied or retyped. A gap is never a pass.
 6. **Cleanup keeps the evidence** and removes everything else, leaving nothing in the person's folders.
 7. **One verify command**: a count drop while the feature map did not shrink is a failure.
 8. **Name every stand-in** under `## Not covered`.
 9. **No approved driver:** get one approved first; only then ask the person to observe, and label that evidence theirs.
-10. **Pin what makes proofs lie**: leftovers, clocks, randomness, network.
+10. **Pin what makes proofs lie**: leftovers, clocks, randomness, network. A check that differs between two runs of one saved version fails; never rerun.
 11. **Real-app runs**: use the least intrusive driver (a separate display or session, a simulator, a hidden window); if only an intrusive one exists, say so in "What I can prove on this machine". Red once, in the self-run, then per the logged choice. A batch is ONE announced window: verifiers run back to back, never interleaved with other work, each running ALL its scenario's real-app checks in one launch. Batched = one window after each implementer (a task's, or the plan close) and one per plan for the proofs; at the end = only in accept; as they come = per check.
 12. **Taste is not a pass**: split "feels right" into checkable parts; screenshots go to the person.
-13. **Visual floor**, a kit check per visual scenario from the accessibility tree or DOM and screenshots: no clipped or overlapping text, empty scroll area, undersized control, low contrast, block repeated across screens, unused window space, or custom control where the system has one. Then an independent critic answers yes or no per screenshot, citing a region, over every screen and state, listing those seen, and compares each screen with its chosen screenshot. A script or critic fail blocks `done`; a critic pass alone is advisory. Fixes: at most 3 rounds, every screen rechecked.
+13. **Visual floor**, a kit check per visual scenario from the accessibility tree or DOM and screenshots: no clipped or overlapping text, empty scroll area, undersized control, low contrast, block repeated across screens, unused window space, custom control where the system has one, or primary action out of the keyboard's reach. Then an independent critic answers yes or no per screenshot, citing a region, over every screen and state, listing those seen, and compares each screen with its chosen screenshot. A script or critic fail blocks `done`; a critic pass alone is advisory. Fixes: at most 3 rounds, every screen rechecked.
 
 ## Break-it pass
 

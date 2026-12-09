@@ -2,8 +2,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { tmpProject } from './tmp.mjs';
 import { git, gitInit, head, ok, record, register, trustKit } from './repo.mjs';
 
@@ -73,20 +71,4 @@ export function prove(dir, ids, extra = {}) {
     const r = record(dir, id, head(dir), 'proven-cli', extra);
     assert.equal(r.code, 0, `${id}: ${r.stdout}${r.stderr}`);
   }
-}
-
-// A finished project: all of the above, both proofs, the verifier finished and the stage set to done.
-export function buildProject(dir, ids = ['S1', 'S2']) {
-  ready(dir, ids);
-  prove(dir, ids);
-  ok(dir, 'agent', 'set', 'V1', '--state', 'done', '--result', 'every scenario proven');
-  ok(dir, 'stage', 'set', 'done');
-}
-
-const checker = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'e2e', 'check-state.mjs');
-
-// Runs the end-to-end state checker on a project folder.
-export function runChecker(dir) {
-  const r = spawnSync(process.execPath, [checker, dir], { encoding: 'utf8' });
-  return { code: r.status, text: r.stdout + r.stderr, problems: r.stdout.split('\n').filter((l) => l.startsWith('PROBLEM: ')) };
 }

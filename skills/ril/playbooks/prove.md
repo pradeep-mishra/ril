@@ -15,15 +15,14 @@ Kit workers get `skills/ril/references/proof-kit.md` in `inputs`.
 
 ## Verify (each plan, and accept)
 - At saved version V, first a full review of the running product.
-- One fresh verifier per scenario (`--unit <scenario>`), given the spec, `verify.md`, its feature map and the reviewer's reply. It runs the verify command, every path in the map and the break-it pass, saves evidence, and records `ril ledger record <scenario> <V> <proven-<method>|failed|blocked> --evidence <file> --verifier <agent id> --review <clean|risks|none> --checks <n>`.
+- One fresh verifier per scenario (`--unit <scenario>`), given the spec, `verify.md`, its feature map and the reviewer's reply. It runs the verify command, every path in the map and the break-it pass (a costly promise: also one deliberate break in a throwaway copy that its check must catch), saves evidence, and records `ril ledger record <scenario> <V> <proven-<method>|failed|blocked> --evidence <file> --verifier <agent id> --review <clean|risks|none> --checks <n>`.
 
 ## Fix loop
-- `failed`: `ril round bump <scenario>`, the fix round with the verdict and its commit (`skills/ril/playbooks/build.md`), a fresh reviewer, fresh verifiers for the plan's scenarios.
+- `failed`: the fix round with the verdict and its commit (`skills/ril/playbooks/build.md`), a fresh reviewer, fresh verifiers for the plan's scenarios.
 - Failed self-run: weak check to a tester, wrong kit step to an author, a product that will not start to the fix round.
 - All proven or set aside: `ril unit set <id> --state verified --checkpoint <V>` for the plan and each task.
 
 ## Evidence required for done
 - `ril scenario coverage` exits 0; the bundle review covered the kit.
-- A recorded self-run, and line 1 of `verify.md` names its version.
 - `ril ledger check` prints VERIFIED for each scenario at V, from its own verifier.
 - The plan is `verified`.

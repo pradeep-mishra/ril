@@ -1,4 +1,4 @@
-// ril init: the state, the routing blocks in CLAUDE.md and AGENTS.md, repeat runs, links, and the fix-round cap.
+// ril init: the state, the routing block in CLAUDE.md, repeat runs, links, and the fix-round cap.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -26,7 +26,8 @@ test('init creates state, folders and the routing blocks, takes a name and a mod
     assert.equal(state.pluginRoot, repoRoot);
     for (const d of ['docs', 'evidence', 'agents']) assert.ok(fs.statSync(path.join(dir, '.ril', d)).isDirectory(), d);
     assert.ok(fs.existsSync(path.join(dir, '.ril', 'log.md')));
-    for (const f of ['CLAUDE.md', 'AGENTS.md']) assert.equal(fs.readFileSync(path.join(dir, f), 'utf8'), `${START}\n${LINE}\n${END}\n`, f);
+    assert.equal(fs.readFileSync(path.join(dir, 'CLAUDE.md'), 'utf8'), `${START}\n${LINE}\n${END}\n`);
+    assert.ok(!fs.existsSync(path.join(dir, 'AGENTS.md')));
   });
   withProject((dir) => assert.deepEqual([load(dir).project, load(dir).mode], ['Shop', 'guided']), '--name', 'Shop', '--mode', 'guided');
   inFolder((dir) => {
@@ -107,7 +108,6 @@ test('a damaged routing block is left alone, every time, and init carries on', (
       }
       assert.equal(r.afterFirst, content, `${label}: first init`);
       assert.equal(r.afterSecond, content, `${label}: second init`);
-      assert.equal(fs.readFileSync(path.join(r.dir, 'AGENTS.md'), 'utf8'), BLOCK(), `${label}: the other file still gets its block`);
       assert.ok(fs.existsSync(statePath(r.dir)), `${label}: init finished`);
     } finally {
       r.cleanup();
@@ -198,17 +198,17 @@ test('a .ril that is a link, not a real folder, is refused', (t) => {
   }
 });
 
-test('CLAUDE.md linked to AGENTS.md inside the project works and the link survives', (t) => {
+test('CLAUDE.md linked to a file inside the project works and the link survives', (t) => {
   inFolder((dir) => {
-    fs.writeFileSync(path.join(dir, 'AGENTS.md'), 'shared notes\n');
-    if (!trySymlink('AGENTS.md', path.join(dir, 'CLAUDE.md'))) return t.skip(NO_LINKS);
+    fs.writeFileSync(path.join(dir, 'NOTES.md'), 'shared notes\n');
+    if (!trySymlink('NOTES.md', path.join(dir, 'CLAUDE.md'))) return t.skip(NO_LINKS);
     const r = ril(dir, 'init');
     assert.equal(r.code, 0, r.stderr);
     assert.ok(fs.lstatSync(path.join(dir, 'CLAUDE.md')).isSymbolicLink(), 'link kept');
-    const text = fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf8');
+    const text = fs.readFileSync(path.join(dir, 'NOTES.md'), 'utf8');
     assert.equal(text, `shared notes\n\n${BLOCK()}`);
     assert.equal(ril(dir, 'init').code, 0);
-    assert.equal(fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf8'), text);
+    assert.equal(fs.readFileSync(path.join(dir, 'NOTES.md'), 'utf8'), text);
   });
 });
 
@@ -224,10 +224,9 @@ test('CLAUDE.md linked to a file outside the project is skipped and unchanged', 
     assert.match(r.stdout, /I left CLAUDE\.md alone because it points outside this project\./);
     assert.equal(fs.readFileSync(target, 'utf8'), 'not yours\n');
     assert.ok(fs.lstatSync(path.join(dir, 'CLAUDE.md')).isSymbolicLink());
-    assert.equal(fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf8'), BLOCK(), 'the other file is still done');
-    fs.rmSync(path.join(dir, 'AGENTS.md'));
-    fs.mkdirSync(path.join(dir, 'AGENTS.md'));
-    assert.match(ril(dir, 'init').stdout, /I left AGENTS\.md alone because it is not an ordinary file\./);
+    fs.rmSync(path.join(dir, 'CLAUDE.md'));
+    fs.mkdirSync(path.join(dir, 'CLAUDE.md'));
+    assert.match(ril(dir, 'init').stdout, /I left CLAUDE\.md alone because it is not an ordinary file\./);
   } finally {
     cleanup();
     outside.cleanup();

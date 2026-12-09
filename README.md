@@ -71,7 +71,7 @@ Before you start: the project must be a git repository with a clean tree (`git s
 - **A change is the default.** Ask for a feature, a fix or a refactor. RIL works on a new branch named `ril/<topic>`, runs your existing tests once as a baseline, and proves everything it adds or changes the usual way. Your old tests must stay green. It never merges, pushes or rewrites history; you review and merge the branch.
 - **Your code is taken as it is.** Old tests count as the baseline. RIL asks once whether you want stronger checks on any existing part. Skip it and it does not ask again.
 - **Stronger checks, whenever you ask.** Say "make the checks on X stronger" at any time. RIL writes down how X should behave (you confirm it), proves it, counts an existing test as proof only if it ran this session and the checker judged that it really tests the promise, and sends anything that fails through the usual fix rounds.
-- **What it touches.** The two-line RIL pointer in `CLAUDE.md` and `AGENTS.md` (created if missing), and `.ril/`, which git ignores. It adds to your README and `.gitignore`; it never replaces them or untracks your files. It asks first before migrations, dependency upgrades, CI changes, or files outside the area you named.
+- **What it touches.** The two-line RIL pointer in `CLAUDE.md` (created if missing), and `.ril/`, which git ignores. It adds to your README and `.gitignore`; it never replaces them or untracks your files. It asks first before migrations, dependency upgrades, CI changes, or files outside the area you named.
 - **Another job later.** Open the project and type `/ril` again. A new request after done is a new job.
 
 ## What happens
@@ -79,11 +79,11 @@ Before you start: the project must be a git repository with a clean tree (`git s
 The path is: idea, design, spec, plan, tasks, tests, build, proof, fixes, run, done.
 
 - **Two modes.** You pick one at the start. Autonomous: RIL decides and tells you what it decided. Guided: RIL also asks you to sign off each stage's key document.
-- **What you are asked.** Plain questions, one at a time, with RIL's pick as the default. RIL stops and asks first before it spends money, deletes data, uses secrets, publishes or sends anything off this computer, or does anything else risky.
-- **What "proven" means.** Each promise in the spec is a scenario. A scenario is proven only when a separate checker, not the builder, ran the real software the way a person would, kept the evidence, had the work reviewed, and tried to break it. If any proof fails, the failure goes back to a fixer, round after round, up to a limit.
+- **What you are asked.** Plain questions, one at a time, with RIL's pick as the default. Early on RIL asks whether you want a say in how it is built, how it looks, both or neither; where you have no say, it compares options and has them reviewed before it picks. RIL stops and asks first before it spends money, deletes data, uses secrets, publishes or sends anything off this computer, or does anything else risky.
+- **What "proven" means.** Each promise in the spec is a scenario. A scenario is proven only when a separate checker, not the builder, ran the real software the way a person would, kept the evidence, had the work reviewed, and tried to break it. If any proof fails, the failure goes back to be fixed, round after round, up to a limit.
 - **Done** means every scenario is proven on the current saved version, or set aside with your explicit okay. The final report says what is not covered.
 
-Your folder gets `.ril/` (state, documents, evidence), a permissions file for the helpers, a short block in `CLAUDE.md` and `AGENTS.md`, and a git repository.
+Your folder gets `.ril/` (state, documents, evidence), a permissions file for the helpers, a short block in `CLAUDE.md`, and a git repository.
 
 ## If it stops
 
@@ -97,20 +97,19 @@ skills/ril/       the one skill: router (SKILL.md), playbooks/, references/, wor
 agents/           ril-agent, the one worker agent
 templates/        briefs, reports, spec, verification and final-report forms
 bin/  lib/        the ril command line: state, rails and recovery (no dependencies)
-tests/            node tests; tests/e2e has the manual run guide
-examples/         a worked proof kit, labelled as an example
-docs/             decisions.md, cut-list.md, spikes.md
+tests/            node tests
+docs/             decisions.md, cut-list.md
 CHARTER.md  principles.md
 ```
 
 ## Tests
 
 `npm test` (same as `node --test`). It needs only Node.
-A real run with a model cannot be automated: follow `tests/e2e/RUNBOOK.md`.
+A real run with a model cannot be automated. After one, add what happened to the Run log in `docs/decisions.md`.
 
 ## Charter, decisions, limits
 
 - `CHARTER.md` holds the owner's words and the size targets every change is checked against.
 - `docs/decisions.md` lists every rule, what enforces it, the run log, and the known limits: rules that are only instructions to an agent, not checked by code.
 
-Known limits in short: real runs so far covered one command-line tool only, so other kinds of software are a goal, not a measured result. Windows is not verified. Nothing is deployed or published. See `docs/decisions.md` for the full list.
+Known limits in short: real runs so far covered a command-line tool, a visual app and a macOS desktop app; other kinds of software are a goal, not a measured result. Windows is not verified. Nothing is deployed or published. See `docs/decisions.md` for the full list.

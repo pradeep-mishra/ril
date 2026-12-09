@@ -86,4 +86,13 @@ Every rule the R3 rewrite removed, where it was, and why. Reasons: duplicate, wo
 | `ril scenario add` | lib/commands/scenario.mjs | Duplicate: `ril scenario import` adds scenarios from the spec, and the playbooks only use import; freed the lines for the `.ril` deny check |
 | `(Run log ...)` provenance tags on worker rules 3 and 4; "each fits one worker" on plans; "Depends on:" and "Risk:" as listed task fields | worker-rules.md, design.md, build.md | Provenance lives in docs/decisions.md; the plan size is now a number (10 tasks); `Risk: high` is defined where it is used |
 | "Runs the whole suite" (implementer) and the whole suite on every task | worker-rules.md, task `Run:` lines | Sesame run: 64 of 103 tasks ran it at about 20 minutes each; it now runs once per plan at plan close, and prove's verifiers still run the verify command |
+| Full `ril decision log` flags repeated in design, prototype and review | design.md, prototype.md, review.md | Duplicate (the router gives the syntax once) (2026-12-09) |
+| What a worker's `--unit` may be | ril SKILL.md | Enforced by a CLI rail: `ril agent register` names the valid units when it refuses |
+| Scenario format, and "a criterion is frozen after confirm" | ril SKILL.md | Enforced by a CLI rail: `ril scenario import` and Rail 3; the spec template carries the format |
+| Brief format in the template header (60 lines, field lines, list items, paths only) | templates/agent-brief.md | Enforced by a CLI rail: `ril agent register` refuses a bad brief with one plain line per problem |
+| Evidence is non-empty and under `.ril/evidence/`; zero checks is never a pass | proof-kit rule 5 | Enforced by a CLI rail: `ril ledger record` |
+| "Every scenario proven at the current saved version" done line | accept.md | Enforced by a CLI rail: `ril stage set done` (Rail 2) |
+| "A recorded self-run" done line | prove.md | Enforced by a CLI rail: an untrusted kit accepts only a blocked result |
+| "No generated output" done line; `ril round bump` in the fix loop | build.md, prove.md | Duplicate (build Pilot and Review; the router's fix rounds) |
+| Report codes (I1 to I8, M3, M4) and the Run log date in the router | ril SKILL.md, review.md | Wording-level: they point at the baseline report, which the Run log already keeps |
 

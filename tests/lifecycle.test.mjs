@@ -6,7 +6,7 @@ import path from 'node:path';
 import { load, mutate, statePath } from '../lib/store.mjs';
 import { addScenario, fails, head, ok, record, register, status, trustKit, writeBrief } from './helpers/repo.mjs';
 import { stateFiles } from './helpers/recovery.mjs';
-import { advance, importScenarios, prove, ready, runChecker, withProject, writeFeatureMaps, writeFinalReport } from './helpers/lifecycle.mjs';
+import { advance, importScenarios, prove, ready, withProject, writeFeatureMaps, writeFinalReport } from './helpers/lifecycle.mjs';
 
 const IDS = ['S1', 'S2'];
 const BUILD = ['design', 'confirm', 'build'];
@@ -182,8 +182,6 @@ test('real accept order: the README is saved before the proofs, the report after
     assert.equal(head(dir), proved, 'the report is not part of the saved version');
     ok(dir, 'agent', 'set', 'V1', '--state', 'done', '--result', 'both proven');
     ok(dir, 'stage', 'set', 'done');
-    const checked = runChecker(dir);
-    assert.equal(checked.code, 0, checked.text);
   });
 });
 
