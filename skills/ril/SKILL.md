@@ -21,6 +21,8 @@ The idea becomes working software, every promise in its spec proven on the real 
 
 **Decided things win.** What the person or the project already decided (stack, architecture, data shape, design system, code style) is followed as found; design fills only the rest. A found choice that looks wrong: say so once with your pick, change nothing.
 
+**Build now, harden before live.** Design for the real numbers from the start, but what only a live product needs is listed in design.md under `## Before going live` and neither built nor tested until the person asks: load, stress and performance tests; fault and concurrency drills; update, uninstall, migration, backup, versioning and operation. A requirement the person gave is never deferred. When they ask, it is a new job, each item a scenario.
+
 **Modes.** Chosen in shape, then fixed; line 1 of `ril status --full`.
 - Autonomous: you decide, log each choice made for the person (`ril decision log --stage <stage> --decision "<what>" --why "<why>"`), use the pre-approvals from intake, and stop only for the stop list.
 - Guided: the same, plus a sign-off on each stage's key document (`ril gate park signoff-<what> --question "<plain words>" --options "yes|change it" --default yes`).

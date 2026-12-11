@@ -11,7 +11,8 @@
 ## What is not covered
 - How it was verified:
 - Assumptions:
-- Left out (existing code RIL did not prove; design numbers with no check):
+- Left out (existing code RIL did not prove):
+- Before going live (from design.md):
 - Accepted without proof (with stop reports):
 
 ## Decisions made for you

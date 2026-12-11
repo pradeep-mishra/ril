@@ -34,7 +34,7 @@ The label says how a scenario is observed, not what the product is. Drive every 
 
 ## Break-it pass
 
-After the happy path: bad or boundary input, empty state, the same action twice, interruption, a slow or missing dependency, denied permission, and concurrent use where it applies. Each run is evidence.
+After the happy path: bad or boundary input, empty state, the same action twice, denied permission. On design.md's costly places also: interruption, a slow or missing dependency, concurrent use. Each run is evidence.
 
 ## Attack questions
 

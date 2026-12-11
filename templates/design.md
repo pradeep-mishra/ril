@@ -2,7 +2,7 @@
 # Design: <project>
 
 ## Numbers
-- <People, data, speed, limits: each a scenario criterion or a named check.>
+- <People, data, speed, limits: what the design is sized for.>
 
 ## Data
 - Things stored and their identity:
@@ -29,5 +29,8 @@
 ## Checks
 - Static: types, lint, format, unused code, module boundaries, no comments.
 - Verify command: <one command that reruns everything and prints its check count>.
+
+## Before going live
+- <Each deferred test or part, one line.>
 
 ## Not covered
