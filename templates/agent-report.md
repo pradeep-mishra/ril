@@ -7,5 +7,6 @@ EVIDENCE:
 - expected: <what the criterion says>
 - observed: <what was seen, verbatim>
 - repro: <steps from the kit's starting state>
+- slow: <only for a command that ran over 30 minutes: which, and how long>
 - friction: <only when a rule, brief, tool or step blocked or contradicted your job: which, and what you did instead>
 NEXT: <one line>
