@@ -10,7 +10,7 @@
   2. Commit with `--seal`, only after a tester whose reply is `done` with that red run.
   3. The implementer makes them pass and runs `Run:`.
   4. Commit. Protected files changed, or a sealed test reported wrong: the tester restores or corrects it (same acceptance, never loosened) and seals; the implementer resumes.
-  5. A task marked `Risk: high` in the tasks file (rails, security, money, data loss, concurrency, design.md's costly-bug places) gets a full review of its files now; others skip it.
+  5. A task marked `Risk: high: <which>` in the tasks file, naming one of rails, security, money, data loss, concurrency or a design.md costly-bug place, gets a full review of its files now; others skip it.
   6. `ril unit set plan-<n>-t<k> --state built`.
 - **Plan close**, last task built: the implementer runs the verify command; a failure goes to the fix round, then it runs again; a third red: stop report, ask. A `slow:` item for the verify command goes to the tester before the review: same checks in less time, or its reply says why not.
 - **Review**, build's adversarial review: ONE full review of the plan's whole diff since its start, after a green plan close (commit first), before the verifiers. It checks `git ls-files` for generated output; any found: fix `.gitignore`, `git rm -r --cached <path>`, commit.

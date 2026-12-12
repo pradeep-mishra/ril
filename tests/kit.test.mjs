@@ -180,6 +180,29 @@ const ready = (dir, second = 'Protected: tests/acceptance/, scripts/verify.sh') 
 
 const tree = (dir, p) => git(dir, 'rev-parse', `HEAD:${p}`);
 
+test('ledger ready names, before a verifier starts, each refusal a pass would meet, and records nothing', () => {
+  withRepo((dir) => {
+    addScenario(dir, 'S1');
+    addScenario(dir, 'S2');
+    const check = (...more) => ['ledger', 'ready', 'S1', head(dir), '--verifier', 'V1', ...more];
+    assert.match(fails(dir, 1, ...check()).stderr, /proof kit has not been written/);
+    trustKit(dir, 'Protected: tests/acceptance/');
+    assert.match(fails(dir, 1, ...check()).stderr, /not sealed yet/);
+    commitFile(dir, 'tests/acceptance/a.sh', 'check 1\n');
+    ok(dir, 'checkpoint', '--seal');
+    assert.match(ok(dir, ...check()).stdout, /^READY: /);
+    assert.match(fails(dir, 1, 'ledger', 'ready', 'S2', head(dir), '--verifier', 'V1').stderr, /registered for S1, not for scenario S2/);
+    assert.match(fails(dir, 1, ...check('--review', 'risks')).stderr, /nobody has accepted them/);
+    assert.match(fails(dir, 1, 'ledger', 'ready', 'S1', 'abc1234', '--verifier', 'V1').stderr, /not the current saved version/);
+    commitFile(dir, 'tests/acceptance/a.sh', 'check 1 weakened\n');
+    assert.match(fails(dir, 1, ...check()).stderr, /changed since the last seal/);
+    fs.appendFileSync(path.join(dir, '.ril', 'docs', 'verification', 'verify.md'), 'a weaker check\n');
+    assert.match(fails(dir, 1, ...check()).stderr, /kit changed after its self-run/);
+    assert.deepEqual(load(dir).ledger, []);
+    assert.equal(status(dir), 'unproven');
+  });
+});
+
 test('a seal stores the ids of the protected paths and a changed file refuses a proof until it is restored', () => {
   withRepo((dir) => {
     ready(dir);

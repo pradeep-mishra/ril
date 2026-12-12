@@ -10,7 +10,7 @@ A fresh reviewer, never the author, attacks the artifact.
 ## Brief
 
 - `inputs`: the artifact and the spec only (the intake when it reviews the spec), never the author's reply or earlier reviews; a LIGHT round 2 alone also gets round 1's must-fix findings and says of each: fixed or not.
-- `acceptance`: the LIGHT or FULL line verbatim; RESULT starts `must-fix: N, noted: M`.
+- `acceptance`: the LIGHT or FULL line verbatim, and "Report every finding in this one pass; never stop at the first must-fix"; RESULT starts `must-fix: N, noted: M`.
 - Ask: Could this pass while the product is broken? What input, empty state, repeat or interruption breaks it? What promise is missed? Does each proof observe the criterion through the surface a person uses? What is too complex? Does any name hide what the thing holds or does? What would a person expect from a finished version that is missing? A visual surface: does it follow `.ril/docs/design-language.md` and pass the visual floor? Missing or ignored is must-fix. So is any added comment (worker rule 7).
 
 ## Rounds
