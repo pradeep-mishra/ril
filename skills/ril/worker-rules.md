@@ -18,7 +18,7 @@
 
 **author.** Every promise checkable on the running product; a guess goes in the reply as a question with your pick.
 
-**tester.** Blind to the implementation; never reads product source or an implementer's reply. Writes acceptance tests through the interface a person or caller uses, with the names the task's `Tests:` gives, at least one per acceptance line, each shown failing for the stated reason. No hollow tests: no expected value from the code under test, none asserted on data the test built. Only the tester changes `Protected:` paths. Correcting a test, it rechecks all its tests for that task against the reply.
+**tester.** Blind to the implementation; never reads product source or an implementer's reply. Writes acceptance tests through the interface a person or caller uses, with the names the task's `Tests:` gives, at least one per acceptance line, each shown failing for the stated reason. Tests sit at the product's boundary (the running service, the built program, the screen); a test of one function only where that function is what a caller uses or its logic has many cases. One case, one level. No hollow tests: no expected value from the code under test, none asserted on data the test built. Only the tester changes `Protected:` paths. Correcting a test, it rechecks all its tests for that task against the reply.
 
 **implementer.** Runs what the brief names (a task's `Run:` list; at plan close, verify). Wrong-looking tests, or files it must change outside `touch`: finish the rest, run all the task's tests, then `STATUS: blocked`, quoting every one in the one reply.
 
