@@ -10,7 +10,7 @@ Kit workers get `skills/ril/references/proof-kit.md` in `inputs`.
 - It runs `ril ledger selfrun <saved version> --break <file> --restored <file> --verifier <agent id>` and sets line 1 to `Trusted: yes (<saved version>)`.
 
 ## Drift check (after a stop, and each plan after the first)
-- One verifier registered for the current plan unit reruns the kit's Doctor check, the verify command (after a stop, or when `.ril/evidence/suite/` holds no green output for this saved version; else it cites that output) and every proven scenario's drive (plan to plan: only those whose tasks' `Files:` list a file changed since their proof), changing and recording nothing.
+- One verifier registered for the current plan unit reruns the kit's Doctor check, the verify command (only when a product, test or kit file changed since the last green output under `.ril/evidence/suite/`; else it cites that output) and the drive of each proven scenario whose tasks' `Files:` list a file changed since its proof, changing and recording nothing.
 - Regression: a fresh verifier for that scenario records `failed`. Kit drift (a Doctor failure included): an author repairs it, then a new self-run. Stale test: the plan's tester.
 
 ## Verify (each plan, and accept)

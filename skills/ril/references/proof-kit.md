@@ -24,7 +24,7 @@ The label says how a scenario is observed, not what the product is. Drive every 
 4. **Drive every way a person can reach the feature**: no hidden route, internal call or state a person could not create.
 5. **Evidence is what was observed**: verbatim, never tidied or retyped. A gap is never a pass.
 6. **Cleanup keeps the evidence** and removes everything else, leaving nothing in the person's folders.
-7. **One verify command**: a count drop while the feature map did not shrink is a failure.
+7. **One verify command**: a count drop while the feature map did not shrink is a failure. The kit gets no test suite of its own: its self-run and its review are its proof.
 8. **Name every stand-in** under `## Not covered`.
 9. **No approved driver:** get one approved first; only then ask the person to observe, and label that evidence theirs.
 10. **Pin what makes proofs lie**: leftovers, clocks, randomness, network. A check that differs between two runs of one saved version fails; never rerun.
