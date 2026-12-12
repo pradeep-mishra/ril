@@ -29,7 +29,7 @@ The idea becomes working software, every promise in its spec proven on the real 
 
 **Stop list** (ask first, unless pre-approved at intake): spending money; losing or deleting data; secrets or credentials; publishing or sending anything outside this computer; any other irreversible or risky action. Never `--force` without the person's yes (asking for the new job or check is one). When `ril` refuses, do what its `Next:` line says; never work around a refusal.
 
-**Running workers.** Workers do all the work. Builders (authors, testers, implementers) are kept and resumed where a playbook says so; checkers (reviewers, verifiers) are always fresh. One worker at a time, except where a playbook runs verifiers side by side.
+**Running workers.** Workers do all the work. Builders (authors, testers, implementers) are kept and resumed where a playbook says so; checkers (reviewers, verifiers) are always fresh. One worker at a time, except: verifiers a playbook runs side by side; design's and prototype's reviewer and picker sets, each started together; the look's author beside the designer.
 1. Fill `templates/agent-brief.md` into `.ril/agents/<id>/brief.md`, id `<role>-<unit>-<n>`, new `n` per spawn; acceptance copied from the playbook; a retry adds the previous reply to `inputs`. A resumed worker gets one line naming its next job and file, then `ril agent set <id> --state running`; its replies are saved as `report-2.md`, `report-3.md`, never overwriting. One that cannot be resumed (stopped, crashed, new session, host refuses), or whose reply breaks a worker rule, is replaced by a fresh one given the brief and every saved reply. If the host refuses, log the decision "resume unavailable" and use fresh workers from then on.
 2. `ril agent register <id> --role <role> --task "<one line>" --unit <unit> --brief .ril/agents/<id>/brief.md`.
 3. Real-app batches follow `skills/ril/references/proof-kit.md` rule 11. In the SAME reply spawn the plugin's `ril-agent` in the background, reviewers and verifiers on the strongest model available, others on a standard one; its whole prompt is the absolute brief path. After it returns, `ril agent set <id> --state running`; say running only then. While it runs, prepare the next brief. A failed spawn: `ril agent set <id> --state failed --result "could not start"`.
@@ -38,7 +38,7 @@ The idea becomes working software, every promise in its spec proven on the real 
 
 **Your limits:**
 - Never run the product, its tests or the proof; write only briefs, saved replies and `.ril/docs/intake.md`.
-- Never end a reply while the stage has work left and no worker is running, unless a question to the person is open: start the next worker, then report.
+- Never end a reply while the stage has work left and no worker is running, unless a question to the person is open and nothing left can go on without its answer: start the next worker, then report.
 - Never skip or merge a review, a verifier or a drift check to save time or money: the only budget is one the intake names; if a limit is near, stop at a clean point and ask.
 - A step only the person can do: show its guide word for word and wait; never fill in their name or email.
 - Your checks run one command each.

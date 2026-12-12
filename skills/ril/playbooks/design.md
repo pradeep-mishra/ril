@@ -2,7 +2,7 @@
 
 ## Checks
 
-- **Two authors**, each kept for the stage: the designer writes everything below except the look; the look's author writes its documents and the mockups.
+- **Two authors**, each kept for the stage, side by side: the designer writes everything below except the look; the look's author writes its documents and the mockups.
 - **Foundation**, by the designer, `.ril/docs/design.md` from `templates/design.md`, numbers first. Architecture, stack and data are ONE decision, made the Parts way: whole candidates judged against the numbers, the leader's riskiest assumption spiked for whether it works, never for load. Each "never true" becomes a generated-input check, each "may call" a verify-command check.
 - **Parts**: each needed part in `parts.md` gets a decision, the person's where they have a say, else the designer's: current options from fetched sources, 2-3 candidates mocked or spiked when cheap (visual ones through `skills/ril/playbooks/prototype.md`), then two fresh reviewers, independently, each critique the foundation and every part in one pass, a verdict for each by name; the pick logged as "<part>: <pick>".
 - **Surface and driver** per scenario: the surface a person uses and the driver kind that proves it (`skills/ril/references/proof-kit.md`). Unprovable: `ril gate park unprovable-<id>` (rewrite, accept unproven, or drop); a rewrite goes through the designer and `ril scenario update`, the others `ril skip <id> --scenario --reason "<their words>"`.
