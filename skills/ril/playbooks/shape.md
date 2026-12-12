@@ -21,8 +21,6 @@
 - Add to the owner's README and `.gitignore`, never replace them; never untrack their files.
 - Scenarios only for what you add or change; an old passing test that fails is a failed verdict. Ask first: migrations, dependency upgrades, CI, files outside the paths.
 - Ask once whether a rewrite or move must keep the old behavior; a yes adds one scenario, `Proof: golden`: the same inputs give the old version's outputs, its criterion naming each intended difference. Before any code the pilot's tester saves those outputs from two runs under a `Protected:` path (what differs between the runs: `## Not covered`); its comparison check passes on the old code, so the kit's self-run breaks that check, in place of a red run.
-- Offer once: stronger checks on any existing part? Skip: never again.
-- Strengthen, only when asked: criteria are intended behavior (their words, then docs, tests; they confirm); design without plans, confirm, then `ril stage set accept --force "nothing to build"`. An existing test counts only if run now and the verifier judged it exercises the criterion; the evidence names it. For the three costliest it also breaks the code, sees it fail, restores it. A failure: `ril stage set build --force "<why>"`, a fix plan, the usual rounds.
 
 ## Small change
 

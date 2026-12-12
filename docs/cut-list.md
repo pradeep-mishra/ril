@@ -101,4 +101,5 @@ Every rule the R3 rewrite removed, where it was, and why. Reasons: duplicate, wo
 | "The bundle review covered the kit" done line | prove.md | Duplicate (design's bundle review names the kit) |
 | "A must-fix kind seen twice" line | review.md | Moved to build.md's fix round, where review findings and failed verdicts meet; it now also counts a failed verdict's cause |
 | "prove reuses its reply" | accept.md | Duplicate (prove's Verify now says it starts no review of its own, after build's or accept's) |
-
+| "Offer once: stronger checks" and the Strengthen steps | shape.md, Existing repo | Unused in the two runs read back on 2026-12-12; stronger checks on an existing part are now asked for as a change |
+| "A must-fix kind, or a failed verdict's cause, seen twice" becomes a verify-command check | build.md, Fix round | No check came from it in the two runs read back on 2026-12-12 |

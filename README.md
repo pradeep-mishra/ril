@@ -69,8 +69,7 @@ Open Claude Code in the project and type `/ril`. RIL sees the code, says it is a
 Before you start: the project must be a git repository with a clean tree (`git status` shows nothing).
 
 - **A change is the default.** Ask for a feature, a fix or a refactor. RIL works on a new branch named `ril/<topic>`, runs your existing tests once as a baseline, and proves everything it adds or changes the usual way. Your old tests must stay green. It never merges, pushes or rewrites history; you review and merge the branch.
-- **Your code is taken as it is.** Old tests count as the baseline. RIL asks once whether you want stronger checks on any existing part. Skip it and it does not ask again.
-- **Stronger checks, whenever you ask.** Say "make the checks on X stronger" at any time. RIL writes down how X should behave (you confirm it), proves it, counts an existing test as proof only if it ran this session and the checker judged that it really tests the promise, and sends anything that fails through the usual fix rounds.
+- **Your code is taken as it is.** Old tests count as the baseline. To get stronger checks on an existing part, ask for them as a change.
 - **What it touches.** The two-line RIL pointer in `CLAUDE.md` (created if missing), and `.ril/`, which git ignores. It adds to your README and `.gitignore`; it never replaces them or untracks your files. It asks first before migrations, dependency upgrades, CI changes, or files outside the area you named.
 - **Another job later.** Open the project and type `/ril` again. A new request after done is a new job.
 
