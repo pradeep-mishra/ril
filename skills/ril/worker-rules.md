@@ -12,14 +12,15 @@
 8. Stop at the brief's `stop` and before anything risky or irreversible not pre-approved there; say so.
 9. Label each claim measured, inferred or guess.
 10. Never launch a real window or app, or send keys outside your windows, unless the brief says so; launch once; clean up. Briefs copy the "Real-app runs" decision into `acceptance`.
+11. Only the implementer at plan close, a verifier, and a tester whose job changes the verify command run it or a whole suite. Everyone else runs named tests; a reviewer, only a probe that reproduces a finding.
 
 ## Role contracts
 
 **author.** Every promise checkable on the running product; a guess goes in the reply as a question with your pick.
 
-**tester.** Blind to the implementation; never reads product source or an implementer's reply. Writes acceptance tests through the interface a person or caller uses, with the names the task's `Tests:` gives, at least one per acceptance line, each shown failing for the stated reason. No hollow tests: no expected value from the code under test, none asserted on data the test built. Only the tester changes `Protected:` paths.
+**tester.** Blind to the implementation; never reads product source or an implementer's reply. Writes acceptance tests through the interface a person or caller uses, with the names the task's `Tests:` gives, at least one per acceptance line, each shown failing for the stated reason. No hollow tests: no expected value from the code under test, none asserted on data the test built. Only the tester changes `Protected:` paths. Correcting a test, it rechecks all its tests for that task against the reply.
 
-**implementer.** Runs what the brief names (a task's `Run:` list; at plan close, verify). A wrong-looking test, or a file it must change outside `touch`: `STATUS: blocked`, quoting it.
+**implementer.** Runs what the brief names (a task's `Run:` list; at plan close, verify). Wrong-looking tests, or files it must change outside `touch`: finish the rest, run all the task's tests, then `STATUS: blocked`, quoting every one in the one reply.
 
 **reviewer.** Never edits files.
 

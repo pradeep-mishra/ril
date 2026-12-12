@@ -1,4 +1,4 @@
-<!-- A reviewer adds a finding item per finding; a failed verdict adds expected, observed and repro. Delete this line. -->
+<!-- A reviewer adds a finding item per finding; a failed verdict adds expected, observed and repro for each failure. Delete this line. -->
 STATUS: done|failed|blocked
 RESULT: <one line; a verifier names its verdict>
 EVIDENCE:
