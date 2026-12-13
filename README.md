@@ -79,7 +79,7 @@ The path is: idea, design, spec, plan, tasks, tests, build, proof, fixes, run, d
 
 - **Two modes.** You pick one at the start. Autonomous: RIL decides and tells you what it decided. Guided: RIL also asks you to sign off each stage's key document.
 - **What you are asked.** Plain questions, one at a time, with RIL's pick as the default. Early on RIL asks whether you want a say in how it is built, how it looks, both or neither; where you have no say, it compares options and has them reviewed before it picks. RIL stops and asks first before it spends money, deletes data, uses secrets, publishes or sends anything off this computer, or does anything else risky.
-- **Try it as it grows.** After the first working slice and after each feature, RIL tells you how to run a stable copy and what to try. It keeps building while you look, and what you say goes into the next step.
+- **Try it as it grows.** After the foundation is in place and after each feature, RIL tells you how to run a stable copy and what to try. It keeps building while you look, and what you say goes into the next step.
 - **What "proven" means.** Each promise in the spec is a scenario. A scenario is proven only when a separate checker, not the builder, ran the real software the way a person would, kept the evidence, had the work reviewed, and tried to break it. If any proof fails, the failure goes back to be fixed, round after round, up to a limit.
 - **Done** means every scenario is proven on the current saved version, or set aside with your explicit okay. The final report says what is not covered.
 
