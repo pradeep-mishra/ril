@@ -233,7 +233,7 @@ test('record before anything is saved gives a plain error', () => {
   });
 });
 
-test('a verifier may record only for the scenario it was registered for', () => {
+test('a verifier registered for one scenario may record only that one', () => {
   withRepo((dir) => {
     addScenario(dir, 'S1');
     addScenario(dir, 'S2');
@@ -245,19 +245,19 @@ test('a verifier may record only for the scenario it was registered for', () => 
   });
 });
 
-test('an accept verifier may record a scenario only while it stands proven', () => {
+test('a verifier for a plan or for accept may record every scenario; one for a task may not', () => {
   withRepo((dir) => {
     addScenario(dir, 'S1');
-    register(dir, 'V1', 'verifier');
-    ok(dir, 'agent', 'register', 'A1', '--role', 'verifier', '--task', 'accept', '--unit', 'accept', '--brief', fixture('agent-brief-good.md'));
+    addScenario(dir, 'S2');
+    ok(dir, 'unit', 'add', 'P1', '--kind', 'plan', '--title', 'First plan');
+    ok(dir, 'unit', 'add', 'T1', '--kind', 'task', '--parent', 'P1', '--title', 'First task');
     trustKit(dir);
-    const byAccept = (verdict = 'proven-cli') => record(dir, 'S1', head(dir), verdict, { verifier: 'A1' });
-    assert.match(byAccept().stderr, /registered for accept, not for scenario S1/, 'never proven');
-    assert.equal(record(dir, 'S1', head(dir), 'proven-cli').code, 0);
+    for (const unit of ['P1', 'T1', 'accept']) ok(dir, 'agent', 'register', `V-${unit}`, '--role', 'verifier', '--task', 'verify', '--unit', unit, '--brief', fixture('agent-brief-good.md'));
+    const by = (unit, scenario) => record(dir, scenario, head(dir), 'proven-cli', { verifier: `V-${unit}` });
+    assert.match(by('T1', 'S1').stderr, /registered for T1, not for scenario S1/);
+    for (const scenario of ['S1', 'S2']) assert.equal(by('P1', scenario).code, 0, scenario);
     commitFile(dir, 'README.md', '# demo, reworded\n');
-    assert.equal(byAccept().code, 0, 'proven before, recorded again at the new version');
-    assert.equal(load(dir).ledger.at(-1).checkpoint, head(dir));
-    assert.equal(byAccept('failed').code, 0, 'a red suite is a failed verdict');
-    assert.match(byAccept().stderr, /registered for accept, not for scenario S1/, 'a failure needs its own verifier');
+    for (const scenario of ['S1', 'S2']) assert.equal(by('accept', scenario).code, 0, scenario);
+    assert.deepEqual(load(dir).ledger.map((r) => r.verifier), ['V-P1', 'V-P1', 'V-accept', 'V-accept']);
   });
 });

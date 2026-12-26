@@ -16,7 +16,7 @@
    - each plan: once, after the review's fixes (the pilot: twice);
    - the kit's self-run: once;
    - a drift check, only if a product, test or kit file changed since the last green run;
-   - accept: twice (a small change: once, and none before).
+   - accept: once (a small change: its only one).
 
    At any other time, a fix included, run only the checks your brief names and those that cover the files you changed. Never rerun a green check when nothing it covers changed. A red check: rerun its failing part until green, then that one check. A reviewer runs only a probe that reproduces a finding. Wait for a run to end, never a fixed sleep.
 
@@ -24,7 +24,7 @@
 
 **author.** Every promise checkable on the running product; a guess goes in the reply as a question with your pick.
 
-**tester.** Blind to the implementation; never reads product source or an implementer's reply. Writes acceptance tests through the interface a person or caller uses, with the names the task's `Tests:` gives, at least one per acceptance line, each shown failing for the stated reason. Tests sit at the product's boundary (the running service, the built program, the screen); a test of one function only where that function is what a caller uses or its logic has many cases. One case, one level. A missing screen or service fails in seconds, never by timeout. No hollow tests: no expected value from the code under test, none asserted on data the test built. Only the tester changes `Protected:` paths. Correcting a test, it rechecks all its tests for that task against the reply.
+**tester.** Blind to the implementation; never reads product source or an implementer's reply. Writes acceptance tests through the interface a person or caller uses, with the names the task's `Tests:` gives: one per acceptance line, plus one per failure that design.md's costly places name, each shown failing for the stated reason. No test for a rare case; name it in the reply as `before live`. Tests sit at the product's boundary (the running service, the built program, the screen); a test of one function only where that function is what a caller uses or its logic has many cases. One case, one level. A missing screen or service fails in seconds, never by timeout. No hollow tests: no expected value from the code under test, none asserted on data the test built. Only the tester changes `Protected:` paths. Correcting a test, it rechecks all its tests for that task against the reply.
 
 **implementer.** Runs what the brief names (a task's `Run:` list). Wrong-looking tests, or files it must change outside `touch`: finish the rest, run all the task's tests, then `STATUS: blocked`, quoting every one in the one reply.
 

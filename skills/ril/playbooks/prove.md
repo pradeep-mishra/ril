@@ -10,15 +10,18 @@ Kit workers get `skills/ril/references/proof-kit.md` in `inputs`.
 - It runs `ril ledger selfrun <saved version> --break <file> --restored <file> --verifier <agent id>` and sets line 1 to `Trusted: yes (<saved version>)`.
 
 ## Drift check (after a stop, and each plan after the first)
-- One verifier registered for the current plan unit reruns the kit's Doctor check, the whole suite if worker rule 11 allows (else it cites the last green output under `.ril/evidence/suite/`) and the drive of each proven scenario whose tasks' `Files:` list a file changed since its proof, changing and recording nothing.
-- Regression: a fresh verifier for that scenario records `failed`. Kit drift (a Doctor failure included): an author repairs it, then a new self-run. Stale test: the plan's tester.
+- One verifier registered for the current plan unit reruns the kit's Doctor check and, if worker rule 11 allows, the whole suite, changing and recording nothing.
+- Regression: a fresh verifier records `failed` for that scenario. Kit drift (a Doctor failure included): an author repairs it, then a new self-run. Stale test: the plan's tester.
 
 ## Verify (each plan, and accept)
 - At saved version V, after build's or accept's full review there; Verify itself starts none.
-- One fresh verifier per scenario (`--unit <scenario>`), started only after `ril ledger ready <scenario> <V> --verifier <agent id>` (plus `--review risks` when the review left any) prints READY, given the spec, `verify.md`, its feature map and the reviewer's reply. The first runs what worker rule 11 allows, alone, and saves each output under `.ril/evidence/suite/<V>/`; red or a difference is its failed verdict and stops the rest; once green, the others run side by side, at most four, unless `verify.md` says its runs collide, and cite that output for `--checks`. Each runs every path in its map, a failure never stopping the rest (its verdict lists every one), and the break-it pass (a costly promise: also one deliberate break in a throwaway copy that its check must catch), saves evidence, and records `ril ledger record <scenario> <V> <proven-<method>|failed|blocked> --evidence <file> --verifier <agent id> --review <clean|risks|none> --checks <n>`.
+- One fresh verifier for the plan (`--unit plan-<n>`), started only after `ril ledger ready <scenario> <V> --verifier <agent id>` (plus `--review risks` when the review left any) prints READY for each of its scenarios, given the spec, `verify.md`, their feature maps and the reviewer's reply:
+  1. It runs the whole suite and saves the output under `.ril/evidence/suite/<V>/`. A red check, or a difference, is a failed verdict for its scenario; it goes on through every scenario.
+  2. For each scenario it reads the checks that claim each path in its map: a green one that observes the path as a person would is its proof, never driven again. It drives only the paths no such check covers (a finding for the tester), looks at each changed screen in the real app, and does the break-it pass where no check did (a costly promise: also one deliberate break in a throwaway copy that its check must catch).
+  3. It saves evidence and records each: `ril ledger record <scenario> <V> <proven-<method>|failed|blocked> --evidence <file> --verifier <agent id> --review <clean|risks|none> --checks <n>`.
 
 ## Fix loop
-- `failed`: the fix round with the verdict and its commit (`skills/ril/playbooks/build.md`), a fresh reviewer, then Verify again for that scenario and each one whose tasks' `Files:` list a file the fix changed; another scenario's check gone red there is that scenario's failed verdict. Earlier proofs stand until accept. The failed scenario's next verifier also gets the failed reply and runs its repro first.
+- `failed`: the fix round with every failed verdict (`skills/ril/playbooks/build.md`), then one fresh verifier for those scenarios and each one whose checks the fix's files touch: it gets the failed reply, runs its repros first, then only those checks, as worker rule 11 says. Earlier proofs stand until accept.
 - Failed self-run: weak check to a tester, wrong kit step to an author, a product that will not start to the fix round.
 - All proven or set aside: `ril unit set <id> --state verified --checkpoint <V>` for the plan and each task.
 

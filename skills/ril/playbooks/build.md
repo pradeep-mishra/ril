@@ -10,15 +10,14 @@
   2. Commit with `--seal`, only after a tester whose reply is `done` with that red run.
   3. The implementer makes them pass and runs `Run:`.
   4. Commit. Protected files changed, or a sealed test reported wrong: the tester restores or corrects it (same acceptance, never loosened) and seals; the implementer resumes.
-  5. A task marked `Risk: high: <which>`, naming one of rails, security, money, data loss, concurrency or a design.md costly-bug place, gets a full review in a throwaway copy while the next task is built: one reviewer at a time takes every such task and fix saved since the last; must-fixes go to the implementer between tasks. Others skip it.
-  6. A `slow:` item goes to the tester with its next job: same checks in less time, or why not.
-  7. `ril unit set plan-<n>-t<k> --state built`.
+  5. A `slow:` item goes to the tester with its next job: same checks in less time, or why not.
+  6. `ril unit set plan-<n>-t<k> --state built`.
 - **First look**, after the pilot's proof and after each verified plan that changes what a person sees or calls: the implementer leaves that saved version ready to try under `.ril/try/`, built as the kit launches it and replaced each time. Tell the person how to run it and what to try, show each real screen's saved screenshot beside its chosen one and what the walk noted, and ask what looks, feels or works wrong (`ril gate park look-plan-<n> ...`). Never wait for the answer: the next plan starts. A remark becomes a criterion (`ril scenario update`) and a task in the next plan; one that changes direction or order sends the plans not yet started back to the designer.
 - **Plan close**, last task built: the implementer runs every task's `Run:` list in one go; a failure goes to the fix round; a third red: stop report, ask.
-- **Review**, build's adversarial review: ONE full review of the plan's whole diff since its start, after a green plan close (commit first), before the verifiers. It checks `git ls-files` for generated output; any found: fix `.gitignore`, `git rm -r --cached <path>`, commit.
-- **Fix round**, for review findings and failed verdicts, all those at one saved version in one round: one commit, one reviewer, then Verify. A code must-fix, or a failed verdict that needs code changes, goes to the implementer. The fix starts with a failing test; then commit and a fresh reviewer, of the fix's diff only, or verifier. A protected-file finding goes to the tester. After two failed fixes of one scenario: a fresh `fixer` with every reply.
+- **Review**, build's adversarial review: ONE full review of the plan's whole diff since its start, after a green plan close (commit first), before the verifier; no task gets its own. It checks `git ls-files` for generated output; any found: fix `.gitignore`, `git rm -r --cached <path>`, commit.
+- **Fix round**, for review findings and failed verdicts, all those at one saved version in one round: one commit, then Verify. A code must-fix, or a failed verdict that needs code changes, goes to the implementer. The fix starts with a failing test and is proven by it. Only one that touches stored data, money, security or privacy also gets a fresh reviewer, once, of the fix's diff only. A protected-file finding goes to the tester. After two failed fixes of one scenario: a fresh `fixer` with every reply.
 - **Scope.** A screen missing from `screens.md` goes through `skills/ril/playbooks/prototype.md` first. One file outside `touch` that no other task's `Files:` lists: add it, resume the implementer as in a fix round. More files, another scenario or a design change stops; a split adds a plan (`ril unit add`). Autonomous: the implementer changes the tasks, a fresh author the plan, decision logged. Guided: ask first.
 
 ## Evidence required for done
 - `ril unit list --kind task` shows every task `built`, or parked and replanned around.
-- The first verifier's whole run covers each design.md check for what is built.
+- The verifier's whole run covers each design.md check for what is built.

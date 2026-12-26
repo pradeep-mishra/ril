@@ -116,3 +116,10 @@ Every rule the R3 rewrite removed, where it was, and why. Reasons: duplicate, wo
 | Done lines: coverage, plan files, preflight, allowlist, sign-off, `ril stage get` | playbooks/prove.md, design.md, shape.md | duplicate; each repeats a step of the same playbook, the router or a CLI rail |
 | "You choose the method; this is the standard", "Drive every surface a person or caller really uses", why the kit has no test suite, an intrusive driver named in the brief | references/proof-kit.md | wording-level, or duplicate of rule 4 and of design's Confirm |
 | The implementer's whole verify run at plan close | playbooks/build.md | moved: the first verifier's whole run, after the review's fixes, is the one for the plan |
+| Full review of each high-risk task, beside the next one | playbooks/build.md, SKILL.md | owner's cut (run log 2026-12-25): the plan's one full review covers it |
+| Review rounds 2 and 3 of built code; a fresh reviewer after every fix | references/review.md, playbooks/build.md | owner's cut: a fix is proven by its failing test; a second review only where stored data, money, security or privacy is touched |
+| Accept's second reading of the code | playbooks/accept.md | duplicate; each plan's review read it |
+| Rounds 2 and 3 of the screens' review; three blind pickers | playbooks/prototype.md | owner's cut: 41 design reviews in one run, most later ones agreeing with the picks |
+| One verifier per scenario, side by side, each driving its whole map; the drift check's drives | playbooks/prove.md | none of 6 failed verdicts came from driving again what the suite had passed |
+| Accept's second whole run | worker-rules.md | the plans' runs and accept's one are already separate runs |
+| Every screen rechecked after a visual fix | references/proof-kit.md | only the changed ones |

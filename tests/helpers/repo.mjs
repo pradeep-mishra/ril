@@ -111,7 +111,7 @@ export function writeBrief(dir, role, edit = (t) => t, name = role) {
 export const register = (dir, id, role) =>
   ok(dir, 'agent', 'register', id, '--role', role, '--task', `${role} work`, '--brief', role === 'verifier' ? fixture('agent-brief-good.md') : writeBrief(dir, role));
 
-// A verifier may only record for the scenario it was registered for: V1 for S1, V-<id> (made here) for the rest.
+// A verifier registered for a scenario may only record for that one: V1 for S1, V-<id> (made here) for the rest.
 export const record = (dir, scenario, checkpoint, verdict, extra = {}) => {
   const who = scenario === 'S1' ? 'V1' : `V-${scenario}`;
   if (!extra.verifier && who !== 'V1' && !load(dir).agents.some((a) => a.id === who)) {
