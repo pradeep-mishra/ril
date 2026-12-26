@@ -1,5 +1,5 @@
 Trusted: no
-Protected: <comma-separated project paths only a tester changes: acceptance tests, the verify command's files>
+Protected: <comma-separated project paths sealed by `ril checkpoint --seal`: acceptance tests, the verify command's files>
 <!-- Keep lines 1 and 2 first. Delete this line. -->
 # Proof kit: <project>
 
@@ -13,8 +13,8 @@ Protected: <comma-separated project paths only a tester changes: acceptance test
 - <Built and started as a person gets it, outside the project.>
 
 ## Drive
-- Verify command: <one command; reruns every check and prints the count>.
-- <How each driver runs feature map steps.>
+- Verify command: <one command; runs every check and prints the count; how to run one check, and only what changed since a saved version>.
+- <How to start and use each driver.>
 
 ## Evidence
 - <What each surface saves under .ril/evidence/<id>/<saved version>/.>

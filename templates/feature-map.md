@@ -1,17 +1,12 @@
 Method: <the scenario's method, as ril scenario list shows it>
-<!-- Keep line 1 first; fill every part; delete this line. -->
+<!-- Keep line 1 first; half a page; the verifier chooses the steps. Delete this line. -->
 # <id>: <title>
 
-## Sub-features
+## What must be seen
 - <Each promise, with the pass condition a person could observe.>
 
-## How to get to it
-- <From the starting state, every way a person reaches it.>
+## Ways in
+- <Every way a person reaches it.>
 
-## Driving it
-- <Each step, its input and the exact observation expected.>
-- <Break-it runs and what must happen.>
-- <For a costly promise: its generated-input check.>
-
-## Gotchas
-- <What could make this proof lie and how the run avoids it.>
+## Hard to get right
+- <For a costly promise: the stronger check. What could make this proof lie.>

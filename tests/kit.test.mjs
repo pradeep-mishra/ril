@@ -220,7 +220,7 @@ test('a seal stores the ids of the protected paths and a changed file refuses a 
     const r = record(dir, 'S1', head(dir), 'proven-cli');
     assert.equal(r.code, 1);
     assert.match(r.stderr, /tests\/acceptance/);
-    assert.match(r.stderr, /Next: .*tester.*restore/);
+    assert.match(r.stderr, /Next: .*implementer restore/);
     assert.equal(status(dir), 'unproven');
     assert.equal(record(dir, 'S1', head(dir), 'failed').code, 0, 'only a proof is refused');
 

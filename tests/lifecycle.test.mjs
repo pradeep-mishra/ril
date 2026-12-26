@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { load, mutate, statePath } from '../lib/store.mjs';
-import { addScenario, fails, head, ok, record, register, status, trustKit, writeBrief } from './helpers/repo.mjs';
+import { addScenario, commitFile, fails, fixture, head, ok, record, register, status, trustKit, writeBrief } from './helpers/repo.mjs';
 import { stateFiles } from './helpers/recovery.mjs';
+import { writeTools } from './helpers/tools.mjs';
 import { advance, importScenarios, prove, ready, withProject, writeFeatureMaps, writeFinalReport } from './helpers/lifecycle.mjs';
 
 const IDS = ['S1', 'S2'];
@@ -49,6 +50,59 @@ test('happy path: from the idea to done, step by step', () => {
     }
     assert.match(ok(dir, 'decision', 'list').stdout, /Keep the list in one file/);
     assert.equal(ok(dir, 'doctor', '--fix', '--quiet').stdout, '');
+  });
+});
+
+test('small change: one builder and one checker take a finished project back to done', () => {
+  withProject((dir) => {
+    ready(dir, IDS);
+    prove(dir, IDS);
+    ok(dir, 'stage', 'set', 'done');
+
+    ok(dir, 'stage', 'set', 'shape', '--force', 'fix the total, add a filter');
+    ok(dir, 'unit', 'add', 'P2', '--kind', 'plan', '--title', 'Small change');
+    ok(dir, 'stage', 'set', 'build', '--force', 'small change');
+    importScenarios(dir, [...IDS, 'S3']);
+    writeFeatureMaps(dir, [...IDS, 'S3']);
+    commitFile(dir, 'app.txt', 'total fixed, filter added\n');
+    ok(dir, 'stage', 'set', 'accept');
+    fails(dir, 1, 'stage', 'set', 'done'); // the old proofs are of an older version, and S3 has none
+
+    ok(dir, 'agent', 'register', 'C1', '--role', 'verifier', '--task', 'check the small change', '--unit', 'accept', '--brief', fixture('agent-brief-good.md'));
+    const byChecker = { verifier: 'C1' };
+    assert.equal(record(dir, 'S1', head(dir), 'proven-cli', byChecker).code, 1, 'a changed kit needs its self-run first');
+    trustKit(dir);
+    prove(dir, [...IDS, 'S3'], byChecker);
+    ok(dir, 'unit', 'set', 'P2', '--state', 'verified', '--checkpoint', head(dir));
+    ok(dir, 'stage', 'set', 'done');
+    assert.equal(load(dir).stage, 'done');
+  });
+});
+
+test('small change in a project ril never built: tools approved once, no design stage, the plan ends verified', () => {
+  withProject((dir) => {
+    ok(dir, 'unit', 'add', 'P1', '--kind', 'plan', '--title', 'Fix the total');
+    ok(dir, 'stage', 'set', 'build', '--force', 'small change');
+    const allow = ['Bash(node --test *)', 'mcp__claude-in-chrome__*'];
+    writeTools(dir, [{ name: 'node', detect: 'node --version', guide: 'install it', reason: 'runs the tests' }], { allow });
+    fails(dir, 1, 'allowlist', 'write', '--approved'); // the person has not agreed yet
+    const { hash } = JSON.parse(ok(dir, 'preflight', '--json').stdout);
+    ok(dir, 'decision', 'log', '--stage', 'build', '--decision', `Approved tools ${hash}`, '--why', 'the person said yes');
+    ok(dir, 'allowlist', 'write', '--approved');
+    const settings = JSON.parse(fs.readFileSync(path.join(dir, '.claude', 'settings.json'), 'utf8'));
+    for (const entry of allow) assert.ok(settings.permissions.allow.includes(entry), entry);
+
+    importScenarios(dir, ['S1']);
+    writeFeatureMaps(dir, ['S1']);
+    commitFile(dir, 'app.txt', 'total fixed\n');
+    ok(dir, 'stage', 'set', 'accept');
+    ok(dir, 'agent', 'register', 'C1', '--role', 'verifier', '--task', 'check the fix', '--unit', 'accept', '--brief', fixture('agent-brief-good.md'));
+    assert.equal(record(dir, 'S1', head(dir), 'proven-cli', { verifier: 'C1' }).code, 1, 'a new kit needs its self-run first');
+    trustKit(dir);
+    prove(dir, ['S1'], { verifier: 'C1' });
+    ok(dir, 'unit', 'set', 'P1', '--state', 'verified', '--checkpoint', head(dir));
+    ok(dir, 'stage', 'set', 'done');
+    assert.deepEqual([load(dir).stage, load(dir).units[0].state], ['done', 'verified']);
   });
 });
 

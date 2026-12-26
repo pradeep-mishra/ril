@@ -59,8 +59,8 @@ Type `/ril`, then paste:
 
 > I want a single web page for my daily to-do list. I type a task and press Enter to add it, click a task to tick it off, and can delete a task. My tasks are still there when I reload the page. No login, no server.
 
-RIL asks a few questions, builds it, runs it to prove it works, and tells you how to start it.
-The more you say about what it must do, the fewer questions you get.
+RIL interviews you, builds it, runs it to prove it works, and tells you how to start it.
+The more you say about what it must do, the fewer questions you get. Every question comes with a recommended answer; say "you decide" at any time and RIL takes care of the rest.
 
 ## Use it on a project you already have
 
@@ -75,10 +75,10 @@ Before you start: the project must be a git repository with a clean tree (`git s
 
 ## What happens
 
-The path is: idea, design, spec, plan, tasks, tests, build, proof, fixes, run, done.
+The path is: idea, spec, design, plans, build, proof, fixes, run, done. RIL sets the goal and the limits of each plan; the agent that builds it chooses how.
 
 - **Two modes.** You pick one at the start. Autonomous: RIL decides and tells you what it decided. Guided: RIL also asks you to sign off each stage's key document.
-- **What you are asked.** Plain questions, one at a time, with RIL's pick as the default. Early on RIL asks whether you want a say in how it is built, how it looks, both or neither; where you have no say, it compares options and has them reviewed before it picks. RIL stops and asks first before it spends money, deletes data, uses secrets, publishes or sends anything off this computer, or does anything else risky.
+- **What you are asked.** An interview first: in depth for a new project, short for a feature, shortest for a bug. Plain questions, each with RIL's recommended answer. RIL also asks whether you want a say in how it is built, how it looks, both or neither; where you have no say, it compares options and has them reviewed before it picks. RIL stops and asks first before it spends money, deletes data, uses secrets, publishes or sends anything off this computer, or does anything else risky.
 - **Try it as it grows.** After the foundation is in place and after each feature, RIL tells you how to run a stable copy and what to try. It keeps building while you look, and what you say goes into the next step.
 - **It is used like a person would.** After each feature, the reviewer first uses the software as a newcomer, before reading any code. What is broken gets fixed; what is confusing is shown to you. For a web page this can be Claude in Chrome, in your own browser, only if you approve it; otherwise it uses a separate test browser.
 - **What "proven" means.** Each promise in the spec is a scenario. A scenario is proven only when a separate checker, not the builder, ran the real software the way a person would, kept the evidence, had the work reviewed, and tried to break it. If any proof fails, the failure goes back to be fixed, round after round, up to a limit. Rare faults outside the costliest places are listed for you to harden before going live, not chased while building.
