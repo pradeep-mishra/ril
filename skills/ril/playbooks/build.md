@@ -14,6 +14,7 @@ Each plan becomes a feature that works for a person on the real product, meets e
 
 - **Decided things stay**: the person's words, design.md's decisions, data shape and boundaries, the chosen screens, the scenarios. A better idea that changes one: it says so with its pick and carries on with what does not depend on it. Autonomous: the designer decides, logged; guided: ask. A smaller departure it makes, and names in its reply.
 - **Every criterion has a test that was seen failing for the right reason**, before its code or by a deliberate break. Tests are sealed (`ril checkpoint --seal`). A sealed test may be corrected, never loosened; the reply lists each change and why.
+- **A screen is done** when the implementer has put its own screenshots, each state and window size, beside the chosen one and sees nothing left to improve. A state the mockup missed gets the same care.
 - **Commit** means `ril checkpoint --message "<type>: <change>"`, at every point worth coming back to. It stops only at a version that works.
 - **Plan 1** first makes the thinnest path run end to end, with `.gitignore` and the verify command, then stops for prove's self-run before building the rest.
 - **Too large to finish well**: it stops at a working version and says what is left; a fresh implementer goes on from there, as after a crash.

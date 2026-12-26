@@ -16,7 +16,7 @@
 ## Interview
 
 - Read what they gave, and a worker's report on any code; never ask what that answers. Open with: "Tell me everything you already have in mind, in any order: notes, links, files, examples you like."
-- **New project: in depth.** The most decisive first: the goal and who it is for; each main thing a person does, start to end; what is in, later and out; the data, how much, how many people; the look; technical needs (stack, where it runs, what it connects to, accounts, what exists already); sign-in, privacy, rules to follow; time or cost limits; what they would call a success; whether they want a say in how it is built, how it looks, both or neither; autonomous: which stop-list actions they pre-approve.
+- **New project: in depth.** The most decisive first: the goal and who it is for; each main thing a person does, start to end; what is in, later and out; the data, how much, how many people; the look, with products they like or dislike and any brand or design system; technical needs (stack, where it runs, what it connects to, accounts, what exists already); sign-in, privacy, rules to follow; time or cost limits; what they would call a success; whether they want a say in how it is built, how it looks, both or neither; autonomous: which stop-list actions they pre-approve.
 - **Feature or change: shorter.** What should be different and for whom, what must stay as it is, and each case the request leaves open.
 - **Bug: shortest.** What they did, saw and expected; a worker reproduces it before you ask more.
 - Every question carries your recommended answer and why, in a line. Up to four related ones at once, in the host's question tool. Follow up when an answer opens something new; stop when no answer left could change what gets built.

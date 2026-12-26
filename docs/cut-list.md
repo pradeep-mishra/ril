@@ -123,3 +123,7 @@ Every rule the R3 rewrite removed, where it was, and why. Reasons: duplicate, wo
 | One verifier per scenario, side by side, each driving its whole map; the drift check's drives | playbooks/prove.md | none of 6 failed verdicts came from driving again what the suite had passed |
 | Accept's second whole run | worker-rules.md | the plans' runs and accept's one are already separate runs |
 | Every screen rechecked after a visual fix | references/proof-kit.md | only the changed ones |
+| Task lists, the tester's hand-overs, plan close, the scope rule | playbooks/build.md, worker-rules.md | owner's cut (run log 2026-12-26): one implementer plans and owns the whole plan |
+| `plan-<n>.md` files; a feature map's driving steps | playbooks/design.md, templates/feature-map.md | the implementer and the verifier choose their own steps |
+| Drift check before each later plan | playbooks/prove.md | the next plan's own whole run catches the same |
+| The long list of lenses for parts; 2-3 products behind them | playbooks/shape.md | shortened; the interview now asks for them |
