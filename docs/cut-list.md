@@ -114,3 +114,5 @@ Every rule the R3 rewrite removed, where it was, and why. Reasons: duplicate, wo
 | "None that verified it before" for every scenario at accept | playbooks/accept.md | narrowed to the first-run scenario and those whose files changed: 65 accept passes in one run found one README line (run log 2026-12-25) |
 | Small change's own accept wording | playbooks/shape.md | duplicate; accept now proves only what changed |
 | Done lines: coverage, plan files, preflight, allowlist, sign-off, `ril stage get` | playbooks/prove.md, design.md, shape.md | duplicate; each repeats a step of the same playbook, the router or a CLI rail |
+| "You choose the method; this is the standard", "Drive every surface a person or caller really uses", why the kit has no test suite, an intrusive driver named in the brief | references/proof-kit.md | wording-level, or duplicate of rule 4 and of design's Confirm |
+| The implementer's whole verify run at plan close | playbooks/build.md | moved: the first verifier's whole run, after the review's fixes, is the one for the plan |

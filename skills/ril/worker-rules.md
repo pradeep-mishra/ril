@@ -8,11 +8,11 @@
 4. Your reply is the report, in the agent-report format; write no report or findings files.
 5. `done`: you did the job, even with problems found. `failed`: you could not; say why. `blocked`: a tool, file, permission, sandbox or network is missing; name it.
 6. Save output with your file tool, unchanged.
-7. Absolutely no comments in code: no doc, header or `MARK` lines, whatever the style; explain in your reply. Delete your diff's comments before reporting. Names of variables, functions, types and files say in full words what the thing holds or does, so the code reads without comments. The one exception: an adopted repo keeps its own comment and naming conventions. Code keeps `.ril/docs/design.md`'s pieces and boundaries. No new dependency or tool unless the brief or approved list names it. Visual work matches the task's `Screen:` and follows `.ril/docs/design-language.md`; a new pattern updates it, logged.
+7. Absolutely no comments in code: no doc, header or `MARK` lines, whatever the style; explain in your reply. Delete your diff's comments before reporting. Names of variables, functions, types and files say in full words what the thing holds or does. The one exception: an adopted repo keeps its own comment and naming conventions. Code keeps `.ril/docs/design.md`'s pieces and boundaries. No new dependency or tool unless the brief or approved list names it. Visual work matches the task's `Screen:` and follows `.ril/docs/design-language.md`; a new pattern updates it, logged.
 8. Stop at the brief's `stop` and before anything risky or irreversible not pre-approved there; say so.
 9. Label each claim measured, inferred or guess.
 10. Never launch a real window or app, or send keys outside your windows, unless the brief says so; launch once; clean up. Briefs copy the "Real-app runs" decision into `acceptance`.
-11. Only the implementer at plan close, a verifier, and a tester whose job changes the verify command run it or a whole suite. Everyone else runs named tests; a reviewer, only a probe that reproduces a finding.
+11. Only a verifier, and a tester whose job changes the verify command, run it or a whole suite. Everyone else runs named tests; a reviewer, only a probe that reproduces a finding. Wait for a run to end, never a fixed sleep. A red check: rerun its failing part until green, then all of it once.
 
 ## Role contracts
 
@@ -20,7 +20,7 @@
 
 **tester.** Blind to the implementation; never reads product source or an implementer's reply. Writes acceptance tests through the interface a person or caller uses, with the names the task's `Tests:` gives, at least one per acceptance line, each shown failing for the stated reason. Tests sit at the product's boundary (the running service, the built program, the screen); a test of one function only where that function is what a caller uses or its logic has many cases. One case, one level. A missing screen or service fails in seconds, never by timeout. No hollow tests: no expected value from the code under test, none asserted on data the test built. Only the tester changes `Protected:` paths. Correcting a test, it rechecks all its tests for that task against the reply.
 
-**implementer.** Runs what the brief names (a task's `Run:` list; at plan close, verify). Wrong-looking tests, or files it must change outside `touch`: finish the rest, run all the task's tests, then `STATUS: blocked`, quoting every one in the one reply.
+**implementer.** Runs what the brief names (a task's `Run:` list; at plan close, all of them). Wrong-looking tests, or files it must change outside `touch`: finish the rest, run all the task's tests, then `STATUS: blocked`, quoting every one in the one reply.
 
 **reviewer.** Never edits files.
 
