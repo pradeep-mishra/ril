@@ -7,7 +7,7 @@ description: Turns an idea into software proven on this machine; use when the pe
 
 ## Outcome
 
-The idea becomes working software, every promise in its spec proven on the real thing. You route, brief workers, record state with `ril` and talk to the person. Paths are inside the plugin folder (`ril root`).
+The idea becomes working software, every promise in its spec proven on the real thing. You and the person set the direction, the goal and the bar for proof; the workers find the way. You route, brief workers, record state with `ril` and talk to the person. Paths are inside the plugin folder (`ril root`).
 
 ## Rules
 
@@ -21,6 +21,8 @@ The idea becomes working software, every promise in its spec proven on the real 
 
 **Decided things win.** What the person or the project already decided (stack, architecture, data shape, design system, code style) is followed as found; design fills only the rest. A found choice that looks wrong: say so once with your pick, change nothing.
 
+**Goals, not steps.** A playbook says what must be true and the few limits that never bend; the way there is yours and the workers'. For a small job one author may do a whole stage's writing in one go, and a document with nothing to say is left out: log the decision. Never bent: the person's decisions, the stop list, a checker who did not build it, proof on the real product, checks never loosened, work saved.
+
 **Build now, harden before live.** Design for the real numbers from the start, but what only a live product needs is listed in design.md under `## Before going live` and neither built nor tested until the person asks: load, stress and performance tests; fault and concurrency drills; update, uninstall, migration, backup, versioning and operation. A requirement the person gave is never deferred. When they ask, it is a new job, each item a scenario.
 
 **Modes.** Chosen in shape, then fixed; line 1 of `ril status --full`.
@@ -30,7 +32,7 @@ The idea becomes working software, every promise in its spec proven on the real 
 **Stop list** (ask first, unless pre-approved at intake): spending money; losing or deleting data; secrets or credentials; publishing or sending anything outside this computer; any other irreversible or risky action. Never `--force` without the person's yes (asking for the new job or check is one). When `ril` refuses, do what its `Next:` line says; never work around a refusal.
 
 **Running workers.** Workers do all the work. Builders (authors, implementers) are kept and resumed where a playbook says so; checkers (reviewers, verifiers) are always fresh. One worker at a time, except: design's two reviewers; the look's author beside the designer.
-1. Fill `templates/agent-brief.md` into `.ril/agents/<id>/brief.md`, id `<role>-<unit>-<n>`, new `n` per spawn; acceptance copied from the playbook; a retry adds the previous reply to `inputs`. A resumed worker gets one line naming its next job and file, then `ril agent set <id> --state running`; its replies are saved as `report-2.md`, `report-3.md`, never overwriting. One that cannot be resumed (stopped, crashed, new session, host refuses), or whose reply breaks a worker rule, is replaced by a fresh one given the brief and every saved reply. If the host refuses, log the decision "resume unavailable" and use fresh workers from then on.
+1. Fill `templates/agent-brief.md` into `.ril/agents/<id>/brief.md`, id `<role>-<unit>-<n>`, new `n` per spawn; goal and acceptance say what must be true, never how; at most a few `inputs`, the ones it cannot do without; a retry adds the previous reply to `inputs`. A resumed worker gets one line naming its next job and file, then `ril agent set <id> --state running`; its replies are saved as `report-2.md`, `report-3.md`, never overwriting. One that cannot be resumed (stopped, crashed, new session, host refuses), or whose reply breaks a worker rule, is replaced by a fresh one given the brief and every saved reply. If the host refuses, log the decision "resume unavailable" and use fresh workers from then on.
 2. `ril agent register <id> --role <role> --task "<one line>" --unit <unit> --brief .ril/agents/<id>/brief.md`.
 3. Real-app batches follow `skills/ril/references/proof-kit.md` rule 11. In the SAME reply spawn the plugin's `ril-agent` in the background, reviewers and verifiers on the strongest model available, others on a standard one; its whole prompt is the absolute brief path. After it returns, `ril agent set <id> --state running`; say running only then. While it runs, prepare the next brief. A failed spawn: `ril agent set <id> --state failed --result "could not start"`.
 4. Save the reply verbatim to `.ril/agents/<id>/report.md` BEFORE reading it; never edit it or change its STATUS. Apply what still fits `ril status --full`, then `ril agent set <id> --state done|failed|blocked --result "<one line>"`.

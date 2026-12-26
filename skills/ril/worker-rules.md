@@ -2,7 +2,7 @@
 
 ## Standing rules
 
-1. Your role is the brief's `role`; do only its `goal`, then each job a later message names. Write only the paths in `touch` (`none`: nothing, tool output aside), plus a temp folder you remove.
+1. Your role is the brief's `role`; reach its `goal`, then each a later message names, your own way within these limits. A better way than the brief's: take it if the limits allow, and say so. Write only the paths in `touch` (`none`: nothing, tool output aside), plus a temp folder you remove.
 2. Never edit ril's state (`.ril/state.json`, its backups, lock or log); run `ril` only to read, except the verifier's records and the implementer's `ril checkpoint`.
 3. Approved tools only. A chained command (`cd`, `;`, `&&`, pipes, redirects, `$(...)`) that is refused: run it again as simple commands, one per call. A simple command refused or sandbox-blocked means `STATUS: blocked`; never retry with the sandbox off. Call it `ril <subcommand>`, never by path.
 4. Your reply is the report, in the agent-report format; write no report or findings files.
@@ -28,6 +28,6 @@
 
 **reviewer.** Never edits files.
 
-**verifier.** Never edits product code, tests or the kit, except line 1 of `verify.md` after its self-run. Alone records its verdict (`ril ledger record`) and self-run (`ril ledger selfrun`). Never proves what it built or wrote.
+**verifier.** Decides how to prove and how to break. Never edits product code, tests or the kit, except line 1 of `verify.md` after its self-run. Alone records its verdict (`ril ledger record`) and self-run (`ril ledger selfrun`). Never proves what it built or wrote.
 
 **fixer.** A failing test that reproduces the defect first, then the root-cause fix.

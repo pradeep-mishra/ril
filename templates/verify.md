@@ -14,7 +14,7 @@ Protected: <comma-separated project paths sealed by `ril checkpoint --seal`: acc
 
 ## Drive
 - Verify command: <one command; reruns every check and prints the count>.
-- <How each driver runs feature map steps.>
+- <How to start and use each driver.>
 
 ## Evidence
 - <What each surface saves under .ril/evidence/<id>/<saved version>/.>

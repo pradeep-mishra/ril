@@ -1,28 +1,25 @@
 # Prove
 
-Kit workers get `skills/ril/references/proof-kit.md` in `inputs`.
+## Goal
 
-## Write the kit (design, before code)
-- An author writes `verify.md` and `.ril/docs/verification/feature-map/<id>.md` per scenario (set aside: its `Method:` line and why) from the spec and design.
+Someone who did not build it is convinced, by evidence from the real product, that every criterion holds, and has tried hard to show it does not. The verifier decides how to drive the product, what to try and how to break it. The loop goes on until every scenario is proven and no must-fix is open, or the round cap is reached. Kit workers and verifiers get `skills/ril/references/proof-kit.md` in `inputs`.
 
-## Trust the kit (plan 1's first working path)
-- A verifier runs the kit (its one real-app red run), then makes one deliberate break, in a throwaway copy, of what one check covers: that check fails; undone, it passes. Both runs saved under `.ril/evidence/kit/<saved version>/`.
-- It runs `ril ledger selfrun <saved version> --break <file> --restored <file> --verifier <agent id>` and sets line 1 to `Trusted: yes (<saved version>)`.
+## The kit
 
-## Drift check (after a stop)
-- One verifier registered for the current plan unit reruns the kit's Doctor check and, if worker rule 11 allows, the whole suite, changing and recording nothing.
-- Regression: a fresh verifier records `failed` for that scenario. Kit drift (a Doctor failure included): an author repairs it, then a new self-run. Stale test: the implementer.
+- An author writes `verify.md` and, per scenario, `.ril/docs/verification/feature-map/<id>.md` (set aside: its `Method:` line and why): what must be seen, never the steps.
+- **Trusted once it has caught a break.** In plan 1's first working path a verifier runs it (its one real-app red run), then makes one deliberate break, in a throwaway copy, of what one check covers: that check fails; undone, it passes. Both runs are saved under `.ril/evidence/kit/<saved version>/`. It runs `ril ledger selfrun <saved version> --break <file> --restored <file> --verifier <agent id>` and sets line 1 to `Trusted: yes (<saved version>)`. A weak check, or a product that will not start, goes to the implementer; a wrong kit step to an author.
+- **After a stop**, a verifier (unit the plan) reruns the Doctor check and, if worker rule 11 allows, the whole suite, recording nothing. A scenario now failing is recorded `failed` by a fresh verifier; kit drift goes to an author, then a new self-run.
 
 ## Verify (each plan, and accept)
-- At saved version V, after build's or accept's full review there; Verify itself starts none.
-- One fresh verifier for the plan (`--unit plan-<n>`), started only after `ril ledger ready <scenario> <V> --verifier <agent id>` (plus `--review risks` when the review left any) prints READY for each of its scenarios, given the spec, `verify.md`, their feature maps and the reviewer's reply:
-  1. It runs the whole suite and saves the output under `.ril/evidence/suite/<V>/`. A red check, or a difference, is a failed verdict for its scenario; it goes on through every scenario.
-  2. For each scenario it reads the checks that claim each path in its map: a green one that observes the path as a person would is its proof, never driven again. It drives only the paths no such check covers (a finding for the implementer), looks at each changed screen in the real app, and does the break-it pass where no check did (a costly promise: also one deliberate break in a throwaway copy that its check must catch).
-  3. It saves evidence and records each: `ril ledger record <scenario> <V> <proven-<method>|failed|blocked> --evidence <file> --verifier <agent id> --review <clean|risks|none> --checks <n>`.
 
-## Fix loop
-- `failed`: the fix round with every failed verdict (`skills/ril/playbooks/build.md`), then one fresh verifier for those scenarios and each one whose checks the fix's files touch: it gets the failed reply, runs its repros first, then only those checks, as worker rule 11 says. Earlier proofs stand until accept.
-- Failed self-run: weak check or a product that will not start to the implementer, wrong kit step to an author.
+- At saved version V, after that stage's review and its fixes: one fresh verifier for the plan (`--unit plan-<n>`), given the spec, `verify.md`, the feature maps and the reviewer's reply, started once `ril ledger ready <scenario> <V> --verifier <agent id>` (plus `--review risks` when the review left any) prints READY for each of its scenarios.
+- It runs the whole suite and saves the output under `.ril/evidence/suite/<V>/`. A green check that observes a criterion as a person would is its proof, never driven again; a red one, or a difference, is a failed verdict.
+- The rest it drives itself: what no such check covers, each changed screen in the real app, and the break-it pass; for a costly promise also one deliberate break, in a throwaway copy, that its check must catch.
+- It goes through every scenario, whatever fails, and records each: `ril ledger record <scenario> <V> <proven-<method>|failed|blocked> --evidence <file> --verifier <agent id> --review <clean|risks|none> --checks <n>`.
+
+## Until it holds
+
+- `failed`: build's fix round with every failed verdict, then one fresh verifier for those scenarios and any the fix can reach: the failed repros first, then the checks worker rule 11 allows. Earlier proofs stand until accept.
 - All proven or set aside: `ril unit set <id> --state verified --checkpoint <V>` for the plan.
 
 ## Evidence required for done

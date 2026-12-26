@@ -18,6 +18,6 @@
 ## What I need from you
 
 ## Where to read more
-[The spec](spec.md) · [The design](design.md) · [Plan 1](plans/plan-1.md)
+[The spec](spec.md) · [The design](design.md) · [The plans](plans.md)
 
 Reply **go** to start, or tell me what to change.
