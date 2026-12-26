@@ -1,5 +1,5 @@
 Trusted: no
-Protected: <comma-separated project paths only a tester changes: acceptance tests, the verify command's files>
+Protected: <comma-separated project paths sealed by `ril checkpoint --seal`: acceptance tests, the verify command's files>
 <!-- Keep lines 1 and 2 first. Delete this line. -->
 # Proof kit: <project>
 

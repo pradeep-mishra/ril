@@ -75,7 +75,7 @@ Before you start: the project must be a git repository with a clean tree (`git s
 
 ## What happens
 
-The path is: idea, design, spec, plan, tasks, tests, build, proof, fixes, run, done.
+The path is: idea, spec, design, plans, build, proof, fixes, run, done. RIL sets the goal and the limits of each plan; the agent that builds it chooses how.
 
 - **Two modes.** You pick one at the start. Autonomous: RIL decides and tells you what it decided. Guided: RIL also asks you to sign off each stage's key document.
 - **What you are asked.** Plain questions, one at a time, with RIL's pick as the default. Early on RIL asks whether you want a say in how it is built, how it looks, both or neither; where you have no say, it compares options and has them reviewed before it picks. RIL stops and asks first before it spends money, deletes data, uses secrets, publishes or sends anything off this computer, or does anything else risky.

@@ -1,6 +1,6 @@
 <!-- `ril: ril`, never a path. Delete this line. -->
-role: <author|tester|implementer|reviewer|verifier|fixer>
-unit: <the plan, task, scenario or stage>
+role: <author|implementer|reviewer|verifier|fixer>
+unit: <the plan, scenario or stage>
 goal: <one line: the outcome>
 inputs:
 - <absolute path of a file to read>

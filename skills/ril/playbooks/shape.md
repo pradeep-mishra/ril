@@ -20,11 +20,11 @@
 - A worker reads the repo and runs its tests once; the intake adds how it runs, what CLAUDE.md, README and CI demand (owner rules), what is already decided and where (stack, architecture, data shape, design system, code and test style), the area's paths, and baseline failures (noted, never fixed unasked).
 - Add to the owner's README and `.gitignore`, never replace them; never untrack their files.
 - Scenarios only for what you add or change; an old passing test that fails is a failed verdict. Ask first: migrations, dependency upgrades, CI, files outside the paths.
-- Ask once whether a rewrite or move must keep the old behavior; a yes adds one scenario, `Proof: golden`: the same inputs give the old version's outputs, its criterion naming each intended difference. Before any code the pilot's tester saves those outputs from two runs under a `Protected:` path (what differs between the runs: `## Not covered`); its comparison check passes on the old code, so the kit's self-run breaks that check, in place of a red run.
+- Ask once whether a rewrite or move must keep the old behavior; a yes adds one scenario, `Proof: golden`: the same inputs give the old version's outputs, its criterion naming each intended difference. Before any code the implementer saves those outputs from two runs under a `Protected:` path (what differs between the runs: `## Not covered`); its comparison check passes on the old code, so the kit's self-run breaks that check, in place of a red run.
 
 ## Small change
 
-- A new request on a built project that changes or adds behavior inside existing screens, commands or endpoints, needs no new tool, dependency, screen or design.md change, and fits one plan of at most 3 tasks. Log the decision "Small change: <why>"; guided asks first. Anything more, or growth past this during build: the full path.
+- A new request on a built project that changes or adds behavior inside existing screens, commands or endpoints, needs no new tool, dependency, screen or design.md change, and fits one short plan. Log the decision "Small change: <why>"; guided asks first. Anything more, or growth past this during build: the full path.
 - The spec's author updates the criteria or adds one scenario; light review; `ril scenario import`. A designer writes the plan and updates the feature maps (a changed kit needs a new self-run). Then `ril stage set build --force "small change"`.
 - Build as usual, with ONE full review, of the plan's diff, for build and accept both. Then accept, from its README step on, without its review.
 

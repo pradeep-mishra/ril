@@ -62,7 +62,7 @@ test('brief template has the ten fields in order and, filled, passes the brief c
   assert.deepEqual(keys(text, /^([a-z]+):/gm), ['role', 'unit', 'goal', 'inputs', 'acceptance', 'touch', 'rules', 'ril', 'report', 'stop']);
   const filled = text
     .split('\n').slice(1).join('\n')
-    .replace('<author|tester|implementer|reviewer|verifier|fixer>', 'author')
+    .replace('<author|implementer|reviewer|verifier|fixer>', 'author')
     .replaceAll('<plugin folder>', repoRoot)
     .replace(/<[^>\n]+>/g, (p) => (p.includes('absolute path') ? '/abs/x.md' : 'filled'));
   assert.deepEqual(checkBrief(filled, 'author').problems, []);
