@@ -3,20 +3,28 @@
 ## Checks
 
 - Wrong folder (home, or not where they want): ask where; they start a new session there.
-- No `.ril/` yet: ask the mode ALONE, before any playback: autonomous (my default: a few questions, then I decide; you see a summary before building) or guided (I also ask at each stage). Then `ril init --mode <mode> --name <name>` and `ril allowlist write --base`. If `ril` asks permission: `/permissions`, add `Bash(ril *)` at user level.
-- Play the idea back in two sentences; ask what is wrong; then ask, default "my assumption": who it is for, how many people and how much data, where it runs, must-haves, what is out, what they expect to see, their accounts.
-- Intake, written by you, `.ril/docs/intake.md`: their words, preferences, their say, your assumptions, what was cut, a time or cost limit if they named one, and (autonomous) which stop-list actions are pre-approved.
-- Ask what they want a say in: how it is built, how it looks (if it has screens), both or neither. No say: authors decide.
+- No `.ril/` yet: ask the mode ALONE: autonomous (my default: I interview you, then decide the rest; you see a summary before building) or guided (I also ask at each stage). Then `ril init --mode <mode> --name <name>` and `ril allowlist write --base`. If `ril` asks permission: `/permissions`, add `Bash(ril *)` at user level.
+- The interview, below, in both modes.
+- Intake, written by you as the answers come, `.ril/docs/intake.md`: their words and answers, what they want a say in, each recommendation taken for them, what was cut, and (autonomous) which stop-list actions are pre-approved.
 - Fewest scenarios that make it useful; the rest under `## Later`.
-- **Parts**, by one author kept for the stage, `.ril/docs/parts.md`: what a finished version needs, through each lens: getting it (install, first run, update, uninstall); every screen, command or endpoint; identity; data (migration, backup, privacy); failure (errors, offline, recovery); platform fit (icon, menus, shortcuts, OS conventions); interfaces (API spec, versioning); assets and copy; build (design system, components); operation; docs. Grounded in 2-3 well-regarded products of the same kind. Each part `needed`, `not needed: <why>`, `before live` (the router's list) or `later` (the person's yes).
+- **Parts**, by one author kept for the stage, `.ril/docs/parts.md`: one line for each thing a finished version needs: getting it, every screen, command or endpoint, identity, data, failure, platform fit, interfaces, assets and copy, operation, docs. Each part `needed`, `not needed: <why>`, `before live` (the router's list) or `later` (the person's yes).
 - The same author writes `.ril/docs/spec.md` from `templates/spec.md`. Acceptance: each `### S<n>: <title>` has a Criterion a person checks by doing and seeing, and a Proof surface; what no run can show goes under `## Needs a person`; no placeholder. One scenario is always the first run, in an existing repo too: started the way the README says, a person reaches each built scenario's start by hand, with no typed address or test page.
 - `ril scenario import .ril/docs/spec.md --check`; problems go back to it. Each Needs-a-person item: `ril gate park needs-<n> ...`, asked now.
 - Spec and parts review, light (`skills/ril/references/review.md`).
 - `ril scenario import .ril/docs/spec.md`, then `ril stage set design`.
 
+## Interview
+
+- Read what they gave, and a worker's report on any code; never ask what that answers. Open with: "Tell me everything you already have in mind, in any order: notes, links, files, examples you like."
+- **New project: in depth.** The most decisive first: the goal and who it is for; each main thing a person does, start to end; what is in, later and out; the data, how much, how many people; the look; technical needs (stack, where it runs, what it connects to, accounts, what exists already); sign-in, privacy, rules to follow; time or cost limits; what they would call a success; whether they want a say in how it is built, how it looks, both or neither; autonomous: which stop-list actions they pre-approve.
+- **Feature or change: shorter.** What should be different and for whom, what must stay as it is, and each case the request leaves open.
+- **Bug: shortest.** What they did, saw and expected; a worker reproduces it before you ask more.
+- Every question carries your recommended answer and why, in a line. Up to four related ones at once, in the host's question tool. Follow up when an answer opens something new; stop when no answer left could change what gets built.
+- "I don't know" takes your recommendation. Close by playing back what you will build, what is out and what you decided for them; ask what is wrong or missing.
+
 ## Existing repo
 
-- Needs git and a clean tree, else say the fix and stop. Say in one line you are adopting it and ask what they want changed. Work on branch `ril/<topic>`; never merge, push or rewrite history. Say once that `ril init` adds its pointer to CLAUDE.md.
+- Needs git and a clean tree, else say the fix and stop. Say in one line you are adopting it; the interview follows the worker's report. Work on branch `ril/<topic>`; never merge, push or rewrite history. Say once that `ril init` adds its pointer to CLAUDE.md.
 - A worker reads the repo and runs its tests once; the intake adds how it runs, what CLAUDE.md, README and CI demand (owner rules), what is already decided and where (stack, architecture, data shape, design system, code and test style), the area's paths, and baseline failures (noted, never fixed unasked).
 - Add to the owner's README and `.gitignore`, never replace them; never untrack their files.
 - Scenarios only for what you add or change; an old passing test that fails is a failed verdict. Ask first: migrations, dependency upgrades, CI, files outside the paths.
@@ -24,7 +32,7 @@
 
 ## Small change
 
-- A new request on a built project that changes or adds behavior inside existing screens, commands or endpoints, needs no new tool, dependency, screen or design.md change, and fits one short plan. Log the decision "Small change: <why>"; guided asks first. Anything more, or growth past this during build: the full path.
+- A new request on a built project, after its interview, that fixes, changes or adds behavior inside existing screens, commands or endpoints, needs no new tool, dependency, screen or design.md change, and fits one short plan. Log the decision "Small change: <why>"; guided asks first. Anything more, or growth past this during build: the full path.
 - The spec's author updates the criteria or adds one scenario; light review; `ril scenario import`. A designer writes the plan and updates the feature maps (a changed kit needs a new self-run). Then `ril stage set build --force "small change"`.
 - Build as usual, with ONE full review, of the plan's diff, for build and accept both. Then accept, from its README step on, without its review.
 
