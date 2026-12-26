@@ -19,4 +19,3 @@
 
 - `ril scenario coverage` exits 0.
 - Each "never true", "may call" and static check in design.md is a scenario criterion or a named check in the verify command; each needed part in `parts.md` is one of those or a design.md section; anything else is under `## Before going live` or `## Not covered`.
-- `ril stage get` says build.
