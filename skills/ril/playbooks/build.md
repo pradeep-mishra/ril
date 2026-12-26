@@ -2,7 +2,7 @@
 
 ## Goal
 
-Each plan becomes a feature that works for a person on the real product, meets every criterion of its scenarios, and leaves code a staff engineer would gladly take over. One implementer owns the plan from first line to last fix. How it gets there is its own judgment.
+Each plan becomes a feature that works for a person on the real product, meets every criterion of its scenarios, and leaves code a staff engineer would gladly take over.
 
 ## What the implementer gets
 

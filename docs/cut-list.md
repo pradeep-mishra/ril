@@ -128,3 +128,5 @@ Every rule the R3 rewrite removed, where it was, and why. Reasons: duplicate, wo
 | Drift check before each later plan | playbooks/prove.md | the next plan's own whole run catches the same |
 | The long list of lenses for parts; 2-3 products behind them | playbooks/shape.md | shortened; the interview now asks for them |
 | A small change's spec author, light review, designer, separate reviewer, README author and final report | playbooks/shape.md | owner's cut (run log 2026-12-26): one builder, one checker |
+| At most 3 fix rounds for the visual floor; telling the fixing worker the round and cap | references/proof-kit.md, ril SKILL.md | the fix-round cap already holds for every failed verdict |
+| "Proven work is never redone", the loop sentence, the implementer's own judgment, designs sized to the numbers, "prepare the next brief", "workers do all the work" | ril SKILL.md, playbooks/prove.md, build.md, design.md | duplicate, or of no use with one kept builder; said by worker rule 11, "Until it holds", build's "Free" and "Build now" |

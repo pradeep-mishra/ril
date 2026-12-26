@@ -2,11 +2,11 @@
 
 ## Goal
 
-Someone who did not build it is convinced, by evidence from the real product, that every criterion holds, and has tried hard to show it does not. The verifier decides how to drive the product, what to try and how to break it. The loop goes on until every scenario is proven and no must-fix is open, or the round cap is reached. Kit workers and verifiers get `skills/ril/references/proof-kit.md` in `inputs`.
+Someone who did not build it is convinced, by evidence from the real product, that every criterion holds, and has tried hard to show it does not. The verifier decides how to drive the product, what to try and how to break it. Kit workers and verifiers get `skills/ril/references/proof-kit.md` in `inputs`.
 
 ## The kit
 
-- An author writes `verify.md` and, per scenario, `.ril/docs/verification/feature-map/<id>.md` (set aside: its `Method:` line and why): what must be seen, never the steps.
+- An author writes, from `templates/`, `.ril/docs/verification/verify.md` and, per scenario, `feature-map/<id>.md` beside it (set aside: its `Method:` line and why): what must be seen, never the steps.
 - **Trusted once it has caught a break.** In plan 1's first working path a verifier runs it (its one real-app red run; after a later kit change, only the changed checks), then makes one deliberate break, in a throwaway copy, of what one check covers: that check fails; undone, it passes. Both runs are saved under `.ril/evidence/kit/<saved version>/`. It runs `ril ledger selfrun <saved version> --break <file> --restored <file> --verifier <agent id>` and sets line 1 to `Trusted: yes (<saved version>)`. A weak check, or a product that will not start, goes to the implementer; a wrong kit step to an author.
 - **After a stop**, a verifier (unit the plan) reruns the Doctor check and what worker rule 11 asks for, recording nothing. A scenario now failing is recorded `failed` by a fresh verifier; kit drift goes to an author, then a new self-run.
 

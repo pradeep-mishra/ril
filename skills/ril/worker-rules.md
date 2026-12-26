@@ -15,7 +15,7 @@
 11. **Test what changed, once.** A green check stays green until something it covers changes; never run it again before that.
    - Building or fixing: only the checks for what you are changing. A red one: rerun its failing part until green, then that one check.
    - Proving a plan, a fix or a small change: only its new checks and those the change since the last proven version can reach.
-   - The whole suite (the verify command, unfiltered), by a verifier only: the kit's first self-run, once at accept, even when a fix follows (a small change: not at all), and when a change touches what everything rests on (dependencies, build, shared plumbing, data shape) or its reach cannot be told. A suite under 2 minutes is run whole.
+   - The whole suite (the verify command, unfiltered), by a verifier only: the kit's first self-run and once at accept, even when a fix follows (a small change: neither), and when a change touches what everything rests on (dependencies, build, shared plumbing, data shape) or its reach cannot be told. A suite under 2 minutes is run whole.
 
    A reviewer runs only a probe that reproduces a finding. Wait for a run to end, never a fixed sleep.
 

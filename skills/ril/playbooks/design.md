@@ -2,7 +2,7 @@
 
 ## Goal
 
-Only the decisions that are costly to change later: architecture, stack, data shape, boundaries, security, the look, and how each promise can be proven. All are sized to the real numbers and simple enough for the person's goal. What is cheap to change (names, codes, messages, limits, file layout, steps) is the implementer's, and stays out of the documents.
+Only the decisions that are costly to change later: architecture, stack, data shape, boundaries, security, the look, and how each promise can be proven. What is cheap to change (names, codes, messages, limits, file layout, steps) is the implementer's, and stays out of the documents.
 
 ## Checks
 
