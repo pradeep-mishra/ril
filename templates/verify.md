@@ -13,7 +13,7 @@ Protected: <comma-separated project paths sealed by `ril checkpoint --seal`: acc
 - <Built and started as a person gets it, outside the project.>
 
 ## Drive
-- Verify command: <one command; reruns every check and prints the count>.
+- Verify command: <one command; runs every check and prints the count; how to run one check, and only what changed since a saved version>.
 - <How to start and use each driver.>
 
 ## Evidence

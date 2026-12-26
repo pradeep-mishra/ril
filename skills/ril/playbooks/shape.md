@@ -28,13 +28,13 @@
 - A worker reads the repo and runs its tests once; the intake adds how it runs, what CLAUDE.md, README and CI demand (owner rules), what is already decided and where (stack, architecture, data shape, design system, code and test style), the area's paths, and baseline failures (noted, never fixed unasked).
 - Add to the owner's README and `.gitignore`, never replace them; never untrack their files.
 - Scenarios only for what you add or change; an old passing test that fails is a failed verdict. Ask first: migrations, dependency upgrades, CI, files outside the paths.
-- Ask once whether a rewrite or move must keep the old behavior; a yes adds one scenario, `Proof: golden`: the same inputs give the old version's outputs, its criterion naming each intended difference. Before any code the implementer saves those outputs from two runs under a `Protected:` path (what differs between the runs: `## Not covered`); its comparison check passes on the old code, so the kit's self-run breaks that check, in place of a red run.
+- Ask once whether a rewrite or move must keep the old behavior; a yes adds one scenario, `Proof: golden`: the same inputs give the old version's outputs, except the differences its criterion names. Before any code the implementer saves those outputs from two runs under a `Protected:` path (what differs between them: `## Not covered`); the comparison passes on the old code, so the kit's self-run breaks it in place of a red run.
 
 ## Small change
 
 - A new request on a built project, after its interview, that fixes, changes or adds behavior inside existing screens, commands or endpoints, needs no new tool, dependency, screen or design.md change, and fits one short plan. Log the decision "Small change: <why>"; guided asks first. Anything more, or growth past this during build: the full path.
 - The spec's author updates the criteria or adds one scenario; light review; `ril scenario import`. A designer writes the plan and updates the feature maps (a changed kit needs a new self-run). Then `ril stage set build --force "small change"`.
-- Build as usual, with ONE full review, of the plan's diff, for build and accept both. Then accept, from its README step on, without its review.
+- Build with its one full review, of the plan's diff, but no Verify: accept gives the one proof, of only what the change can reach, without a review of its own, and touches the README only where it is no longer true.
 
 ## Evidence required for done
 
