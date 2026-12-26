@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { load } from '../lib/store.mjs';
-import { addScenario, commitFile, evidence, fails, git, head, ok, record, register, status, trustKit, withRepo } from './helpers/repo.mjs';
+import { addScenario, commitFile, evidence, fails, fixture, git, head, ok, record, register, status, trustKit, withRepo } from './helpers/repo.mjs';
 
 test('rail 1 table', () => {
   withRepo((dir) => {
@@ -242,5 +242,22 @@ test('a verifier may record only for the scenario it was registered for', () => 
     const r = record(dir, 'S2', head(dir), 'proven-cli', { verifier: 'V1' });
     assert.equal(r.code, 1);
     assert.match(r.stderr, /registered for S1, not for scenario S2/);
+  });
+});
+
+test('an accept verifier may record a scenario only while it stands proven', () => {
+  withRepo((dir) => {
+    addScenario(dir, 'S1');
+    register(dir, 'V1', 'verifier');
+    ok(dir, 'agent', 'register', 'A1', '--role', 'verifier', '--task', 'accept', '--unit', 'accept', '--brief', fixture('agent-brief-good.md'));
+    trustKit(dir);
+    const byAccept = (verdict = 'proven-cli') => record(dir, 'S1', head(dir), verdict, { verifier: 'A1' });
+    assert.match(byAccept().stderr, /registered for accept, not for scenario S1/, 'never proven');
+    assert.equal(record(dir, 'S1', head(dir), 'proven-cli').code, 0);
+    commitFile(dir, 'README.md', '# demo, reworded\n');
+    assert.equal(byAccept().code, 0, 'proven before, recorded again at the new version');
+    assert.equal(load(dir).ledger.at(-1).checkpoint, head(dir));
+    assert.equal(byAccept('failed').code, 0, 'a red suite is a failed verdict');
+    assert.match(byAccept().stderr, /registered for accept, not for scenario S1/, 'a failure needs its own verifier');
   });
 });

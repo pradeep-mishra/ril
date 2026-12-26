@@ -6,6 +6,7 @@ A fresh reviewer, never the author, attacks the artifact.
 
 - LIGHT, at most 2 rounds: the spec; the design bundle as one; each plan's tasks. "Must-fix only for a contradiction, an unprovable criterion, a missing case, a plan over 10 tasks or a task drawing a screen with no chosen screenshot; everything else is noted; invent no risks."
 - FULL, at most 3 rounds: built code and the running product. "Full adversarial effort; a must-fix needs a repro or the exact line and input, else it is noted; must-fix is anything that breaks a promise, contradicts the spec or `.ril/docs/design.md`, is unsafe or cannot be proven."
+- The walk opens accept's review, over every Goal, and the first review of a built plan that changes what a person sees or calls: before reading code, knowing only the Goals and how to launch, use the product as a newcomer, 15 minutes at most (web page: Claude in Chrome if approved; new tab, local address, test account only). Reach each goal touched, then wander. A dead end is must-fix; confusing is noted.
 
 ## Brief
 

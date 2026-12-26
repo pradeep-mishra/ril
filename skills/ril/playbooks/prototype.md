@@ -11,4 +11,4 @@
 
 ## Evidence required for done
 
-- Every screen in `screens.md` has a chosen screenshot, named in a feature map and its scenario's criteria; the person said "this is it" or "you decide" for each, or left the look to you.
+- Every screen in `screens.md` has a chosen screenshot, named in a feature map and its scenario's criteria.

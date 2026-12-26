@@ -26,10 +26,8 @@
 
 - A new request on a built project that changes or adds behavior inside existing screens, commands or endpoints, needs no new tool, dependency, screen or design.md change, and fits one plan of at most 3 tasks. Log the decision "Small change: <why>"; guided asks first. Anything more, or growth past this during build: the full path.
 - The spec's author updates the criteria or adds one scenario; light review; `ril scenario import`. A designer writes the plan and updates the feature maps (a changed kit needs a new self-run). Then `ril stage set build --force "small change"`.
-- Build as usual, with ONE full review, of the plan's diff, for build and accept both; no cold walk. Accept: the README updated, then prove's Verify as at accept, except that a scenario none of whose tasks' `Files:` are in the diff gets its drive only, without the break-it pass.
+- Build as usual, with ONE full review, of the plan's diff, for build and accept both. Then accept, from its README step on, without its review.
 
 ## Evidence required for done
 
 - `ril scenario list` shows every spec scenario; the intake is complete.
-- Guided: signed off.
-- `ril stage get` says design.

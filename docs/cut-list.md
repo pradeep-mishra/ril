@@ -103,3 +103,14 @@ Every rule the R3 rewrite removed, where it was, and why. Reasons: duplicate, wo
 | "prove reuses its reply" | accept.md | Duplicate (prove's Verify now says it starts no review of its own, after build's or accept's) |
 | "Offer once: stronger checks" and the Strengthen steps | shape.md, Existing repo | Unused in the two runs read back on 2026-12-12; stronger checks on an existing part are now asked for as a change |
 | "A must-fix kind, or a failed verdict's cause, seen twice" becomes a verify-command check | build.md, Fix round | No check came from it in the two runs read back on 2026-12-12 |
+| Accept's cold walk by a second reviewer | playbooks/accept.md, playbooks/shape.md | folded: the walk now opens the full review, before its reviewer reads any code |
+| Doctor runs after a stop | references/proof-kit.md | duplicate; the drift check in prove.md says it |
+| Attack questions of the proof kit | references/proof-kit.md | duplicate; the tester contract bans expected values from the code under test, and the self-run is the deliberate break |
+| `final.md` has its table and "What is not covered" | playbooks/accept.md | duplicate; `templates/final-report.md` holds both |
+| Done line "The plan is `verified`" | playbooks/prove.md | duplicate; the fix loop sets it, and accept starts only on it |
+| Done line on the person's words for each look | playbooks/prototype.md | duplicate; each screen's Finish logs their words |
+| Done line "The person said go" | playbooks/design.md | duplicate; the Go line is the only way to build |
+| "Your checks run one command each" | SKILL.md | no effect measured for workers (run log 2026-12-12); a refused chain is rerun as simple commands |
+| "None that verified it before" for every scenario at accept | playbooks/accept.md | narrowed to the first-run scenario and those whose files changed: 65 accept passes in one run found one README line (run log 2026-12-25) |
+| Small change's own accept wording | playbooks/shape.md | duplicate; accept now proves only what changed |
+| Done lines: coverage, plan files, preflight, allowlist, sign-off, `ril stage get` | playbooks/prove.md, design.md, shape.md | duplicate; each repeats a step of the same playbook, the router or a CLI rail |
