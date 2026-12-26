@@ -127,3 +127,4 @@ Every rule the R3 rewrite removed, where it was, and why. Reasons: duplicate, wo
 | `plan-<n>.md` files; a feature map's driving steps | playbooks/design.md, templates/feature-map.md | the implementer and the verifier choose their own steps |
 | Drift check before each later plan | playbooks/prove.md | the next plan's own whole run catches the same |
 | The long list of lenses for parts; 2-3 products behind them | playbooks/shape.md | shortened; the interview now asks for them |
+| A small change's spec author, light review, designer, separate reviewer, README author and final report | playbooks/shape.md | owner's cut (run log 2026-12-26): one builder, one checker |

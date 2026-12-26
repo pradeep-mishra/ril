@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { load, mutate, statePath } from '../lib/store.mjs';
-import { addScenario, fails, head, ok, record, register, status, trustKit, writeBrief } from './helpers/repo.mjs';
+import { addScenario, commitFile, fails, fixture, head, ok, record, register, status, trustKit, writeBrief } from './helpers/repo.mjs';
 import { stateFiles } from './helpers/recovery.mjs';
 import { advance, importScenarios, prove, ready, withProject, writeFeatureMaps, writeFinalReport } from './helpers/lifecycle.mjs';
 
@@ -49,6 +49,31 @@ test('happy path: from the idea to done, step by step', () => {
     }
     assert.match(ok(dir, 'decision', 'list').stdout, /Keep the list in one file/);
     assert.equal(ok(dir, 'doctor', '--fix', '--quiet').stdout, '');
+  });
+});
+
+test('small change: one builder and one checker take a finished project back to done', () => {
+  withProject((dir) => {
+    ready(dir, IDS);
+    prove(dir, IDS);
+    ok(dir, 'stage', 'set', 'done');
+
+    ok(dir, 'stage', 'set', 'shape', '--force', 'fix the total, add a filter');
+    ok(dir, 'unit', 'add', 'P2', '--kind', 'plan', '--title', 'Small change');
+    ok(dir, 'stage', 'set', 'build', '--force', 'small change');
+    importScenarios(dir, [...IDS, 'S3']);
+    writeFeatureMaps(dir, [...IDS, 'S3']);
+    commitFile(dir, 'app.txt', 'total fixed, filter added\n');
+    ok(dir, 'stage', 'set', 'accept');
+    fails(dir, 1, 'stage', 'set', 'done'); // the old proofs are of an older version, and S3 has none
+
+    ok(dir, 'agent', 'register', 'C1', '--role', 'verifier', '--task', 'check the small change', '--unit', 'accept', '--brief', fixture('agent-brief-good.md'));
+    const byChecker = { verifier: 'C1' };
+    assert.equal(record(dir, 'S1', head(dir), 'proven-cli', byChecker).code, 1, 'a changed kit needs its self-run first');
+    trustKit(dir);
+    prove(dir, [...IDS, 'S3'], byChecker);
+    ok(dir, 'stage', 'set', 'done');
+    assert.equal(load(dir).stage, 'done');
   });
 });
 

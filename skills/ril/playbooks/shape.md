@@ -33,8 +33,10 @@
 ## Small change
 
 - A new request on a built project, after its interview, that fixes, changes or adds behavior inside existing screens, commands or endpoints, needs no new tool, dependency, screen or design.md change, and fits one short plan. Log the decision "Small change: <why>"; guided asks first. Anything more, or growth past this during build: the full path.
-- The spec's author updates the criteria or adds one scenario; light review; `ril scenario import`. A designer writes the plan and updates the feature maps (a changed kit needs a new self-run). Then `ril stage set build --force "small change"`.
-- Build with its one full review, of the plan's diff, but no Verify: accept gives the one proof, of only what the change can reach, without a review of its own, and touches the README only where it is no longer true.
+- **Two workers, one review, one proof.** `ril unit add` one plan, then `ril stage set build --force "small change"`.
+  1. A builder (an implementer) does it all: a bug first reproduced by a failing test; a new or changed promise written into `spec.md` and its feature map in the words the person agreed to; the change; the README where it is no longer true. Commit, `ril scenario import` or `update`, `ril stage set accept`.
+  2. A fresh checker (a verifier, `--unit accept`) gives the diff its FULL review, the walk over only what changed, then proves it as worker rule 11 says. A must-fix is a failed verdict: the builder fixes, a fresh checker takes only the fix.
+- No other worker, review or report: tell the person what changed and how to try it.
 
 ## Evidence required for done
 

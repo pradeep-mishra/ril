@@ -17,7 +17,7 @@ Each plan becomes a feature that works for a person on the real product, meets e
 - **A screen is done** when the implementer has put its own screenshots, each state and window size, beside the chosen one and sees nothing left to improve.
 - **Commit** means `ril checkpoint --message "<type>: <change>"`, at every point worth coming back to. It stops only at a version that works.
 - **Plan 1** first makes the thinnest path run end to end, with `.gitignore` and the verify command, then stops for prove's self-run before building the rest.
-- **Too large to finish well**: it stops at a working version and says what is left; a fresh implementer goes on from there, as after a crash.
+- **Too large to finish well**: it stops at a working version and says what is left; a fresh implementer goes on from there.
 
 ## Your part
 

@@ -2,7 +2,7 @@
 
 ## Goal
 
-Screens that look made for this product by a good designer, and finished: a person would neither guess that a machine drew them nor find a corner nobody thought about.
+Screens made for this product by a good designer, and finished: nobody would guess that a machine drew them.
 
 ## Checks
 

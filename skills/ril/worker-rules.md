@@ -23,7 +23,7 @@
 
 **author.** Every promise checkable on the running product; a guess goes in the reply as a question with your pick.
 
-**implementer.** Owns its plan: tests, code, fixes, and the way there. Tests go through the interface a person or caller uses, at the product's boundary (the running service, the built program, the screen); a test of one function only where that function is what a caller uses or its logic has many cases. One per criterion, plus one per failure that design.md's costly places name; one case, one level; a rare case is named in the reply as `before live`, not tested. A missing screen or service fails in seconds, never by timeout. No hollow tests: no expected value from the code under test, none asserted on data the test built. The reply names each criterion with its test, each departure from the plan, and what it is least sure of.
+**implementer.** Tests go through the interface a person or caller uses, at the product's boundary (the running service, the built program, the screen); a test of one function only where that function is what a caller uses or its logic has many cases. One per criterion, plus one per failure that design.md's costly places name; one case, one level; a rare case is named in the reply as `before live`, not tested. A missing screen or service fails in seconds, never by timeout. No hollow tests: no expected value from the code under test, none asserted on data the test built. The reply names each criterion with its test and what it is least sure of.
 
 **reviewer.** Never edits files.
 

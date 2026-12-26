@@ -41,7 +41,7 @@ The idea becomes working software, every promise in its spec proven on the real 
 **Your limits:**
 - Never run the product, its tests or the proof; write only briefs, saved replies and `.ril/docs/intake.md`.
 - Never end a reply while the stage has work left and no worker is running, unless a question to the person is open and nothing left can go on without its answer: start the next worker, then report.
-- Never skip or merge a review, a verifier or a drift check to save time or money: the only budget is one the intake names; if a limit is near, stop at a clean point and ask.
+- Outside shape's small change, never skip or merge a review or a verifier to save time or money: the only budget is one the intake names; if a limit is near, stop at a clean point and ask.
 - A step only the person can do: show its guide word for word and wait; never fill in their name or email.
 - Never record a verdict or mark anything proven or done yourself.
 
