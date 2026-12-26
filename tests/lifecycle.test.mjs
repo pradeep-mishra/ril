@@ -83,14 +83,14 @@ test('small change in a project ril never built: tools approved once, no design 
   withProject((dir) => {
     ok(dir, 'unit', 'add', 'P1', '--kind', 'plan', '--title', 'Fix the total');
     ok(dir, 'stage', 'set', 'build', '--force', 'small change');
-    const allow = ['Bash(node --test *)'];
+    const allow = ['Bash(node --test *)', 'mcp__claude-in-chrome__*'];
     writeTools(dir, [{ name: 'node', detect: 'node --version', guide: 'install it', reason: 'runs the tests' }], { allow });
     fails(dir, 1, 'allowlist', 'write', '--approved'); // the person has not agreed yet
     const { hash } = JSON.parse(ok(dir, 'preflight', '--json').stdout);
     ok(dir, 'decision', 'log', '--stage', 'build', '--decision', `Approved tools ${hash}`, '--why', 'the person said yes');
     ok(dir, 'allowlist', 'write', '--approved');
     const settings = JSON.parse(fs.readFileSync(path.join(dir, '.claude', 'settings.json'), 'utf8'));
-    assert.ok(settings.permissions.allow.includes(allow[0]));
+    for (const entry of allow) assert.ok(settings.permissions.allow.includes(entry), entry);
 
     importScenarios(dir, ['S1']);
     writeFeatureMaps(dir, ['S1']);

@@ -32,12 +32,12 @@
 
 ## Small change
 
-- A request on a project that already works, built by RIL or not, that fixes, changes or adds behavior inside existing screens, commands or endpoints, needs no new tool, dependency, screen or costly decision, and fits one short plan. Log the decision "Small change: <why>"; guided asks first. Anything more, also found during build: the full path.
+- A request on a project that already works, built by RIL or not, that fixes, changes or adds behavior inside existing screens, commands or endpoints, needs no new tool, dependency, screen or costly decision, and fits one short plan. Log the decision "Small change: <why>"; guided asks first. Anything more, even found later: the full path.
 - **Two workers, one review, one proof.** `ril unit add` one plan, then `ril stage set build --force "small change"`.
-  1. A builder (an implementer, kept) does it all: a bug first reproduced by a failing test; what only the person can answer sent back, then on once you have asked; a new or changed promise written into `spec.md` and its feature map in the words the person agreed to; the change; the README where no longer true. Commit, `ril scenario import` or `update`, `ril stage set accept`.
+  1. A builder (an implementer, kept) does it all: a bug first reproduced by a failing test; what only the person can answer sent back, then on once you have asked; a new or changed promise written into `spec.md` and its feature map as agreed; the change; the README where no longer true. Commit, `ril scenario import` or `update`, `ril stage set accept`.
   2. A fresh checker (a verifier, `--unit accept`) gives the diff its FULL review, the walk over only what changed, then proves it as worker rule 11 says. A must-fix is a failed verdict: the builder fixes, a fresh checker takes only the fix.
   3. Proven: `ril unit set plan-<n> --state verified --checkpoint <V>`, `ril stage set done`, tell the person what changed and how to try it; no report.
-- **New to RIL**: "Existing repo" holds, the builder as its worker. First it writes `.ril/tools.json`: the project's own build, start and test commands; you ask for them and its questions together, approved as in design's Confirm. `spec.md` holds only the change's scenarios, no first run; the kit, written as `skills/ril/playbooks/prove.md` says, runs the project's own tests.
+- **New to RIL**: "Existing repo" holds, the builder as its worker. First it writes `.ril/tools.json`: the project's own build, start and test commands and, for a web page, the walk's live tool; asked for with its questions, approved as in design's Confirm. `spec.md` holds only the change's scenarios, no first run; the kit, written as `skills/ril/playbooks/prove.md` says, runs the project's own tests.
 
 ## Evidence required for done
 
