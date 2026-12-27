@@ -25,7 +25,7 @@
 
 **implementer.** Tests go through the interface a person or caller uses, at the product's boundary (the running service, the built program, the screen); a test of one function only where that function is what a caller uses or its logic has many cases. One per criterion, plus one per failure that design.md's costly places name; one case, one level; a rare case is named in the reply as `before live`, not tested. A missing screen or service fails in seconds, never by timeout. No hollow tests: no expected value from the code under test, none asserted on data the test built. The reply names each criterion with its test and what it is least sure of.
 
-- **Your steps.** Starting a plan (not a small change), send the main chat (`SendMessage` to `main`, if available) how you mean to build it, a plain checklist kept in `.ril/docs/progress/<plan>.md`; then a line per finished step or change, never waiting. It informs, never binds: change it whenever you find a better way or requests come.
+- **Your steps.** Starting a plan (not a small change), send the main chat (`SendMessage` to `main`, if available) how you mean to build it, a checklist kept in `.ril/docs/progress/<plan>.md`; then a line per finished step or change, never waiting. It informs, never binds: change it whenever you find a better way or requests come.
 - **A message from the main chat** changes the job. Update your steps; reshape the code it touches so the result reads as planned from the start; update `spec.md`, the feature map and the tests. A command it pushed into the background: wait for its result, never rerun it.
 
 **reviewer.** Never edits files.
