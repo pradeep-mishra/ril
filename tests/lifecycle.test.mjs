@@ -7,7 +7,7 @@ import { load, mutate, statePath } from '../lib/store.mjs';
 import { addScenario, commitFile, fails, fixture, head, ok, record, register, status, trustKit, writeBrief } from './helpers/repo.mjs';
 import { stateFiles } from './helpers/recovery.mjs';
 import { writeTools } from './helpers/tools.mjs';
-import { advance, importScenarios, prove, ready, withProject, writeFeatureMaps, writeFinalReport } from './helpers/lifecycle.mjs';
+import { advance, importScenarios, prove, ready, withProject, writeDoc, writeFeatureMaps, writeFinalReport } from './helpers/lifecycle.mjs';
 
 const IDS = ['S1', 'S2'];
 const BUILD = ['design', 'confirm', 'build'];
@@ -76,6 +76,25 @@ test('small change: one builder and one checker take a finished project back to 
     ok(dir, 'unit', 'set', 'P2', '--state', 'verified', '--checkpoint', head(dir));
     ok(dir, 'stage', 'set', 'done');
     assert.equal(load(dir).stage, 'done');
+  });
+});
+
+test('a request along the way: the builder\'s steps leave every proof alone, a changed promise loses its own and must be proven again', () => {
+  withProject((dir) => {
+    ready(dir, IDS);
+    prove(dir, IDS);
+    const saved = head(dir);
+    writeDoc(dir, 'progress/P1.md', '- [x] Write a note\n- [ ] Print it\n');
+    assert.equal(ok(dir, 'checkpoint').stdout.trim(), saved, 'the steps are never part of a saved version');
+    prove(dir, IDS); // the kit is still trusted
+    fails(dir, 1, 'scenario', 'update', 'S1', '--criterion', 'Prints its result and the date.');
+    ok(dir, 'scenario', 'update', 'S1', '--criterion', 'Prints its result and the date.', '--force', 'show the date too');
+    assert.deepEqual(load(dir).scenarios.map((s) => s.status), ['unproven', 'proven']);
+    ok(dir, 'stage', 'set', 'build', '--force', 'show the date too');
+    commitFile(dir, 'app.txt', 'the date is printed\n');
+    ok(dir, 'stage', 'set', 'accept');
+    prove(dir, IDS);
+    ok(dir, 'stage', 'set', 'done');
   });
 });
 

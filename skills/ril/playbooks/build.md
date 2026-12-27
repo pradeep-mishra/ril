@@ -17,7 +17,7 @@ Each plan becomes a feature that works for a person on the real product, meets e
 - **A screen is done** when the implementer has put its own screenshots, each state and window size, beside the chosen one and sees nothing left to improve.
 - **Commit** means `ril checkpoint --message "<type>: <change>"`, at every point worth coming back to. It stops only at a version that works.
 - **Plan 1** first makes the thinnest path run end to end, with `.gitignore` and the verify command, then stops for prove's self-run before building the rest.
-- **Too large to finish well**: it stops at a working version and says what is left; a fresh implementer goes on from there.
+- **Too large to finish well**: it stops at a working version and says what is left; a fresh implementer goes on from there, with its steps file.
 
 ## Your part
 
@@ -25,7 +25,12 @@ Each plan becomes a feature that works for a person on the real product, meets e
 - **Review**, build's adversarial review: when the implementer says done, commit, then ONE full review of the whole diff since the plan's start, sealed tests changed on the way included. Generated files in `git ls-files` are must-fix.
 - **Fix round**: all findings, or all failed verdicts, go to the implementer at once, then Verify. A fix is proven by a test that failed before it. Only one that touches stored data, money, security or privacy also gets a fresh reviewer, once, of the fix's diff only. After two failed fixes of one scenario: a fresh `fixer` with every reply.
 - **Verify**: `skills/ril/playbooks/prove.md`.
-- **First look**, after each verified plan that changes what a person sees or calls: the implementer leaves that saved version ready to try under `.ril/try/`, built as the kit launches it and replaced each time. Tell the person how to run it and what to try, show each real screen's saved screenshot beside its chosen one and what the walk noted, and ask what looks, feels or works wrong (`ril gate park look-plan-<n> ...`). Never wait for the answer: the next plan starts. A remark becomes a criterion (`ril scenario update`) in the next plan; one that changes direction or order sends the plans not yet started back to the designer.
+- **First look**, after each verified plan that changes what a person sees or calls: the implementer leaves that saved version ready to try under `.ril/try/`, built as the kit launches it and replaced each time. Tell the person how to run it and what to try, show each real screen's saved screenshot beside its chosen one and what the walk noted, and ask what looks, feels or works wrong (`ril gate park look-plan-<n> ...`). Never wait for the answer. A remark is a request, below.
+- **Requests** along the way: what a person would notice becomes a criterion (`ril scenario update <id> --criterion "<whole new text>" --force "<their words>"`). If it touches:
+  - the plan being built: message its builder now, or, while a checker runs, with its findings; then review and prove it.
+  - a later plan: its brief.
+  - something proven: the next plan, or its own when large or none is left (from accept: `ril stage set build --force "<their words>"`).
+  - direction, order, a costly decision, a new screen or feature: an affected builder stops at a working version; the designer updates the design and unfinished plans.
 
 ## Evidence required for done
 - `ril unit list --kind plan` shows every plan `verified`, or parked and replanned around.
