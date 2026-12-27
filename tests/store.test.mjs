@@ -145,7 +145,7 @@ test('parkedFrom is set only while parked', () => {
 
 test('system error text stays out of the message and goes in detail', () => inTmp((dir) => {
   fs.mkdirSync(statePath(dir)); // a folder where the file should be: reading it fails
-  assert.throws(() => load(dir), (e) => e instanceof RilError && !/E[A-Z]{3,}/.test(e.message) && /E[A-Z]{3,}/.test(e.detail));
+  assert.throws(() => load(dir), (e) => e instanceof RilError && !/E[A-Z]{3,}/.test(e.message.replace(dir, '')) && /E[A-Z]{3,}/.test(e.detail));
 }));
 
 test('the backup is written through a temp file and renamed into place', () => withState((dir) => {

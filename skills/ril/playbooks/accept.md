@@ -2,7 +2,7 @@
 
 ## Checks
 
-- Every plan verified or parked: `ril stage set accept`. Nothing proven at all: the stop report, `ril stage set parked`.
+- Every plan verified or parked: `ril stage set accept`. Nothing proven: the stop report, `ril stage set parked`.
 - An author writes the README (install, run, each feature with an example, what to do when it fails) BEFORE the final verification. Commit.
 - Accept's adversarial review (`skills/ril/references/review.md`): the walk over every Goal, what breaks between features, and a scan of committed files for secrets, a committed secret being must-fix. Code a plan's review covered is not read again.
 - Then `skills/ril/playbooks/prove.md` at that saved version, by one fresh verifier (`--unit accept`): the whole suite, then, on the product installed by the README, the first-run scenario and each needed part in `parts.md`. A proven scenario that no change since can reach is recorded from its last green run; the others get all of Verify.

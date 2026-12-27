@@ -5,7 +5,7 @@
 1. Your role is the brief's `role`; reach its `goal`, then each a later message names, your own way within these limits. Write only the paths in `touch` (`none`: nothing, tool output aside), plus a temp folder you remove.
 2. Never edit ril's state (`.ril/state.json`, its backups, lock or log); run `ril` only to read, except the verifier's records and the implementer's `ril checkpoint`.
 3. Approved tools only. A chained command (`cd`, `;`, `&&`, pipes, redirects, `$(...)`) that is refused: run it again as simple commands, one per call. A simple command refused or sandbox-blocked means `STATUS: blocked`; never retry with the sandbox off. Call it `ril <subcommand>`, never by path.
-4. Your reply is the report, in the agent-report format; write no report or findings files.
+4. Your reply is the report, in the agent-report format; write no report or findings files (your steps aside).
 5. `done`: you did the job, even with problems found. `failed`: you could not; say why. `blocked`: a tool, file, permission, sandbox or network is missing; name it.
 6. Save output with your file tool, unchanged.
 7. Absolutely no comments in code: no doc, header or `MARK` lines; explain in your reply. Names of variables, functions, types and files say in full words what the thing holds or does. The one exception: an adopted repo keeps its own comment and naming conventions. No new dependency or tool unless the brief or approved list names it. Visual work matches the chosen screenshot and follows `.ril/docs/design-language.md`; a new pattern updates it, logged.
@@ -24,6 +24,9 @@
 **author.** Every promise checkable on the running product; a guess goes in the reply as a question with your pick.
 
 **implementer.** Tests go through the interface a person or caller uses, at the product's boundary (the running service, the built program, the screen); a test of one function only where that function is what a caller uses or its logic has many cases. One per criterion, plus one per failure that design.md's costly places name; one case, one level; a rare case is named in the reply as `before live`, not tested. A missing screen or service fails in seconds, never by timeout. No hollow tests: no expected value from the code under test, none asserted on data the test built. The reply names each criterion with its test and what it is least sure of.
+
+- **Your steps.** Starting a plan (not a small change), send the main chat (`SendMessage` to `main`, if available) how you mean to build it, a checklist kept in `.ril/docs/progress/<plan>.md`; then a line per finished step or change, never waiting. It informs, never binds: change it whenever you find a better way or requests come.
+- **A message from the main chat** changes the job. Update your steps; reshape the code it touches so the result reads as planned from the start; update `spec.md`, the feature map and the tests. A command it pushed into the background: wait for its result, never rerun it.
 
 **reviewer.** Never edits files.
 
