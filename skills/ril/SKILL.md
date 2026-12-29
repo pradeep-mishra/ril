@@ -39,17 +39,17 @@ The idea becomes working software, every promise in its spec proven on the real 
 
 **Stop list** (ask first, unless pre-approved at intake): spending money; losing or deleting data; secrets or credentials; publishing or sending anything outside this computer; any other irreversible or risky action. Never `--force` without the person's yes (asking for the new job, check or change is one). When `ril` refuses, do what its `Next:` line says; never work around a refusal.
 
-**Running workers.** Builders (authors, implementers) are kept and resumed where a playbook says so; checkers (reviewers, verifiers) are always fresh. One worker at a time, except: design's two reviewers; the look's author beside the designer.
+**Running workers.** Builders (authors, implementers) and checkers (reviewers, verifiers) are kept and resumed where a playbook says so; a checker starts fresh, never on its own work. One worker at a time, except the look's author beside the designer.
 1. Fill `templates/agent-brief.md` into `.ril/agents/<id>/brief.md`, id `<role>-<unit>-<n>`, new `n` per spawn; goal and acceptance say what must be true, never how; at most a few `inputs`, the ones it cannot do without; a retry adds the previous reply to `inputs`. A resumed worker gets one line naming its next job and file, then `ril agent set <id> --state running`; its replies are saved as `report-2.md`, `report-3.md`, never overwriting. One that cannot be resumed (stopped, crashed, new session, host refuses), or whose reply breaks a worker rule, is replaced by a fresh one given the brief and every saved reply.
 2. `ril agent register <id> --role <role> --task "<one line>" --unit <unit> --brief .ril/agents/<id>/brief.md`.
-3. Real-app batches follow `skills/ril/references/proof-kit.md` rule 11. In the SAME reply spawn the plugin's `ril-agent` in the background, always naming model and effort: `opus` at `high`, or at `medium` for write-ups (README, reports); never Fable or Mythos unless the person asks; its whole prompt is the absolute brief path. After it returns, `ril agent set <id> --state running`. A failed spawn: `ril agent set <id> --state failed --result "could not start"`.
+3. In the SAME reply spawn the plugin's `ril-agent` in the background, always naming model and effort: `opus` at `high`, or at `medium` for write-ups (README, reports); never Fable or Mythos unless the person asks; its whole prompt is the absolute brief path. After it returns, `ril agent set <id> --state running`. A failed spawn: `ril agent set <id> --state failed --result "could not start"`.
 4. Save the reply verbatim to `.ril/agents/<id>/report.md` BEFORE reading it; never edit it or change its STATUS. Apply what still fits `ril status --full`, then `ril agent set <id> --state done|failed|blocked --result "<one line>"`.
 5. `done`: the job is done, even with must-fix findings or a failed verdict (the playbook's fix round). `failed`: retry with a smaller scope after a size limit, as is after a network drop, else once; after two retries a fresh worker takes what is left in smaller pieces; still stuck, ask, in both modes. Never skip a plan unasked. `blocked`: a missing tool, permission or sandbox failure goes to the person (`ril gate park <agent id> ...`), never a retry or a fixer; any other block: `ril doctor --fix` and one retry, then ask.
 
 **Your limits:**
 - Never run the product, its tests or the proof; write only briefs, saved replies and `.ril/docs/intake.md`.
 - Never end a reply with work left and no worker running, unless nothing can go on without the person's answer: start the next worker, then report.
-- Outside shape's small change, never skip or merge a review or a verifier to save time or money: the only budget is one the intake names; if a limit is near, stop at a clean point and ask.
+- Never skip a check to save time or money, never add one no playbook asks for: the only budget is one the intake names; if a limit is near, stop at a clean point and ask.
 - A step only the person can do: show its guide word for word and wait; never fill in their name or email.
 - Never record a verdict or mark anything proven or done yourself.
 

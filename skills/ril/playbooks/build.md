@@ -7,7 +7,7 @@ Each plan becomes a feature that works for a person on the real product, meets e
 ## What the implementer gets
 
 - One fresh implementer per plan (unit the plan, `touch` the project), kept for its fixes.
-- `inputs`: `plans.md`, `spec.md`, `design.md`, `verify.md` and the chosen screenshots, to open when needed. `acceptance`: the criteria of the plan's scenarios, the limits below and the "Real-app runs" decision, nothing else.
+- `inputs`: `plans.md`, `spec.md`, `design.md`, `verify.md`, `proof-kit.md` and the chosen screenshots, to open when needed. `acceptance`: the criteria of the plan's scenarios, the limits below and the "Real-app runs" decision, nothing else.
 - Free: the plan, the order, the slices, how each criterion is tested, reshaping code inside a piece.
 
 ## Limits
@@ -22,16 +22,14 @@ Each plan becomes a feature that works for a person on the real product, meets e
 ## Your part
 
 - **Start** the first `plan-<n>` in `ril unit list --kind plan` not `verified` or `parked`: commit, then `ril unit set plan-<n> --state doing --checkpoint <id>`. A screen missing from `screens.md` goes through `skills/ril/playbooks/prototype.md` first.
-- **Review**, build's adversarial review: when the implementer says done, commit, then ONE full review of the whole diff since the plan's start, sealed tests changed on the way included. Generated files in `git ls-files` are must-fix.
-- **Fix round**: all findings, or all failed verdicts, go to the implementer at once, then Verify. A fix is proven by a test that failed before it. Only one that touches stored data, money, security or privacy also gets a fresh reviewer, once, of the fix's diff only. After two failed fixes of one scenario: a fresh `fixer` with every reply.
-- **Verify**: `skills/ril/playbooks/prove.md`.
+- **Check**: when the implementer says done, commit, then one fresh checker (a `verifier`, `--unit plan-<n>`; in plan 1 the self-run's, resumed): the FULL review (`skills/ril/references/review.md`) of the whole diff since the plan's start, sealed tests included, then the proof (`skills/ril/playbooks/prove.md`). Generated files in `git ls-files` are must-fix. A must-fix is a failed verdict for the scenario it touches.
+- **Fix round**: all findings, failed verdicts and slow checks go to the implementer at once; then the same checker, resumed, takes only the fix and what it can reach. A fix is proven by a test that failed before it. One touching stored data, money, security or privacy gets a fresh checker instead. After two failed fixes of one scenario: a fresh `fixer` with every reply.
 - **First look**, after each verified plan that changes what a person sees or calls: the implementer leaves that saved version ready to try under `.ril/try/`, built as the kit launches it and replaced each time. Tell the person how to run it and what to try, show each real screen's saved screenshot beside its chosen one and what the walk noted, and ask what looks, feels or works wrong (`ril gate park look-plan-<n> ...`). Never wait for the answer. A remark is a request.
 - **Requests** along the way: what a person would notice becomes a criterion (`ril scenario update <id> --criterion "<whole new text>" --force "<their words>"`). If it touches:
-  - the plan being built: message its builder now, or, while a checker runs, with its findings; then review and prove it.
+  - the plan being built: message its builder now, or, while a checker runs, with its findings; then it is checked like the rest.
   - a later plan: its brief.
   - something proven: the next plan, or its own when large or none is left (from accept: `ril stage set build --force "<their words>"`).
   - direction, order, a costly decision, a new screen or feature: an affected builder stops at a working version; the designer updates the design and unfinished plans.
 
 ## Evidence required for done
 - `ril unit list --kind plan` shows every plan `verified`, or parked and replanned around.
-- The verifiers' runs cover each design.md check for what is built.

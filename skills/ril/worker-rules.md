@@ -12,12 +12,13 @@
 8. Stop at the brief's `stop` and before anything risky or irreversible not pre-approved there; say so.
 9. Label each claim measured, inferred or guess.
 10. Never launch a real window or app, or send keys outside your windows, unless the brief says so; launch once; clean up. Briefs copy the "Real-app runs" decision into `acceptance`.
-11. **Test what changed, once.** A green check stays green until something it covers changes; never run it again before that.
+11. **Test what changed, once.** A green check stays green, whoever ran it, until something it covers changes: the verify command skips it. Never repeat one.
    - Building or fixing: only the checks for what you are changing. A red one: rerun its failing part until green, then that one check.
-   - Proving a plan, a fix or a small change: only its new checks and those the change since the last proven version can reach.
-   - The whole suite (the verify command, unfiltered), by a verifier only: the kit's first self-run and once at accept, even when a fix follows (a small change: neither), and when a change touches what everything rests on (dependencies, build, shared plumbing, data shape) or its reach cannot be told. A suite under 2 minutes is run whole.
+   - Checking a plan, a fix or a small change: its new checks and those the change can reach.
+   - A plan's change to what everything rests on (dependencies, build, shared plumbing, data shape), or whose reach cannot be told: that plan's checks and the first-run scenario's; the others wait for accept.
+   - The whole suite, nothing remembered: once, by accept's checker, even when a fix follows; for a small change only when its reach cannot be told. A suite under 2 minutes runs whole wherever checks are due.
 
-   A reviewer runs only a probe that reproduces a finding. Wait for a run to end, never a fixed sleep.
+   A review runs only a probe that reproduces a finding. Wait for a run to end, never a fixed sleep.
 
 ## Role contracts
 
@@ -30,6 +31,6 @@
 
 **reviewer.** Never edits files.
 
-**verifier.** Never edits product code, tests or the kit, except line 1 of `verify.md` after its self-run. Alone records its verdict (`ril ledger record`) and self-run (`ril ledger selfrun`). Never proves what it built or wrote.
+**verifier.** Reviews what was built, then proves it. Never edits product code, tests or the kit, except line 1 of `verify.md` after its self-run. Alone records its verdict (`ril ledger record`) and self-run (`ril ledger selfrun`). Never proves what it built or wrote.
 
 **fixer.** A failing test that reproduces the defect first, then the root-cause fix.

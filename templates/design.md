@@ -28,7 +28,7 @@
 
 ## Checks
 - Static: types, lint, format, unused code, module boundaries, no comments.
-- Verify command: <one command that reruns everything and prints its check count>.
+- Verify command: <one command: what changed, or everything; prints its check count>.
 
 ## Before going live
 - <Each deferred test or part, one line.>

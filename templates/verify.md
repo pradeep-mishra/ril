@@ -13,7 +13,7 @@ Protected: <comma-separated project paths sealed by `ril checkpoint --seal`: acc
 - <Built and started as a person gets it, outside the project.>
 
 ## Drive
-- Verify command: <one command; runs every check and prints the count; how to run one check, and only what changed since a saved version>.
+- Verify command: <one command, printing its count; how to run one check, what changed, everything>.
 - <How to start and use each driver.>
 
 ## Evidence
@@ -21,9 +21,6 @@ Protected: <comma-separated project paths sealed by `ril checkpoint --seal`: acc
 
 ## Cleanup
 - <What is stopped and removed; evidence stays.>
-
-## Doctor
-- <Builds and starts; the verify command counts above zero; each driver answers.>
 
 ## Self-run
 - <The check to break, the break, the command that fails then passes.>
