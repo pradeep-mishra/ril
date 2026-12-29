@@ -82,7 +82,7 @@ The path is: idea, spec, design, plans, build, proof, fixes, run, done. RIL sets
 - **Try it as it grows.** After the foundation is in place and after each feature, RIL tells you how to run a stable copy and what to try. It keeps building while you look, and what you say goes into the next step.
 - **It is used like a person would.** After each feature, a checker who did not build it first uses the software as a newcomer, before reading any code. What is broken gets fixed; what is confusing is shown to you. For a web page this can be Claude in Chrome, in your own browser, only if you approve it; otherwise it uses a separate test browser.
 - **What "proven" means.** Each promise in the spec is a scenario. A scenario is proven only when a separate checker, not the builder, ran the real software the way a person would, kept the evidence, reviewed the work, and tried to break it. What is proven is checked again only when something it depends on changes; everything runs together once, at the end. If any proof fails, the failure goes back to be fixed, round after round, up to a limit. Rare faults outside the costliest places are listed for you to harden before going live, not chased while building.
-- **Done** means every scenario is proven on the current saved version (later edits to the README alone do not undo this), or set aside with your explicit okay. The final report says what is not covered.
+- **Done** means every scenario is proven on the current saved version (later edits to the documentation alone do not undo this), or set aside with your explicit okay. The final report says what is not covered.
 
 Your folder gets `.ril/` (state, documents, evidence), a permissions file for the helpers, a short block in `CLAUDE.md`, and a git repository.
 
