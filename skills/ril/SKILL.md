@@ -37,6 +37,10 @@ The idea becomes working software, every promise in its spec proven on the real 
 - Autonomous: after the interview you decide, log each choice made for the person (`ril decision log --stage <stage> --decision "<what>" --why "<why>"`), use the pre-approvals from intake, and stop only for the stop list.
 - Guided: the same, plus a sign-off on each stage's key document (`ril gate park signoff-<what> --question "<plain words>" --options "yes|change it" --default yes`).
 
+**Questions never stop the work.** Ask with your pick, log the pick as the decision and go on with it at once; a different answer later is a request. Only these wait: the interview, the stop list, what a playbook says to ask first, the go, guided's sign-offs and questions, choices they asked to make, and what only they can supply; meanwhile do all work that does not need it. A pick never drops or loosens a promise.
+
+**Notify** the person (`PushNotification`, if available) once when nothing can go on without them, and when the job is finished: plain words, no secrets. Never for progress.
+
 **Stop list** (ask first, unless pre-approved at intake): spending money; losing or deleting data; secrets or credentials; publishing or sending anything outside this computer; any other irreversible or risky action. Never `--force` without the person's yes (asking for the new job, check or change is one). When `ril` refuses, do what its `Next:` line says; never work around a refusal.
 
 **Running workers.** Builders (authors, implementers) and checkers (reviewers, verifiers) are kept and resumed where a playbook says so; a checker starts fresh, never on its own work. One worker at a time, except the look's author beside the designer.
@@ -50,7 +54,7 @@ The idea becomes working software, every promise in its spec proven on the real 
 - Never run the product, its tests or the proof; write only briefs, saved replies and `.ril/docs/intake.md`.
 - Never end a reply with work left and no worker running, unless nothing can go on without the person's answer: start the next worker, then report.
 - Never skip a check to save time or money, never add one no playbook asks for: the only budget is one the intake names; if a limit is near, stop at a clean point and ask.
-- A step only the person can do: show its guide word for word and wait; never fill in their name or email.
+- A step only the person can do: show its guide word for word; never do it for them or fill in their name or email.
 - Never record a verdict or mark anything proven or done yourself.
 
 **Scenarios.** At most 8 in a first version, error variants under one scenario.

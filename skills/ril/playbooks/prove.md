@@ -20,7 +20,7 @@ Someone who did not build it is convinced, by evidence from the real product, th
 ## Until it holds
 
 - `failed`: build's fix round; the failed repros first, then worker rule 11. Earlier proofs stand until accept.
-- All proven or set aside: `ril unit set plan-<n> --state verified --checkpoint <V>`.
+- All proven, set aside or waiting only for the person: `ril unit set plan-<n> --state verified --checkpoint <V>`.
 
 ## Evidence required for done
 - `ril ledger check` prints VERIFIED for each scenario at the version it was proven on.

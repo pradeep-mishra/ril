@@ -1,6 +1,9 @@
 <!-- .ril/docs/reports/final.md: plain words, commands only under How to run it. Delete this line. -->
 # What I built for you: <project name>
 
+## Needs your eyes (not proven yet)
+- <What to try, what you should see.>
+
 ## What was built
 
 ## What works
