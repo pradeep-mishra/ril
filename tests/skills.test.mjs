@@ -116,5 +116,5 @@ test('verify.md template starts "Trusted: no" then "Protected:", so the kit is u
 test('stop report, final report and design templates have their headings', () => {
   assert.deepEqual(headings(readFile('templates/design.md').text), ['Numbers', 'Data', 'Architecture', 'Stack', 'Security', 'Costly places', 'Checks', 'Before going live', 'Not covered']);
   assert.deepEqual(headings(readFile('templates/stop-report.md').text), ['What works', 'What does not work yet', 'What was tried', 'Evidence', 'Your options']);
-  assert.deepEqual(headings(readFile('templates/final-report.md').text), ['What was built', 'What works', 'What is not covered', 'Decisions made for you', 'How to run it']);
+  assert.deepEqual(headings(readFile('templates/final-report.md').text), ['Needs your eyes (not proven yet)', 'What was built', 'What works', 'What is not covered', 'Decisions made for you', 'How to run it']);
 });
