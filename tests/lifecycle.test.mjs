@@ -70,8 +70,6 @@ test('small change: one builder and one checker take a finished project back to 
 
     ok(dir, 'agent', 'register', 'C1', '--role', 'verifier', '--task', 'check the small change', '--unit', 'accept', '--brief', fixture('agent-brief-good.md'));
     const byChecker = { verifier: 'C1' };
-    assert.equal(record(dir, 'S1', head(dir), 'proven-cli', byChecker).code, 1, 'a changed kit needs its self-run first');
-    trustKit(dir);
     prove(dir, [...IDS, 'S3'], byChecker);
     ok(dir, 'unit', 'set', 'P2', '--state', 'verified', '--checkpoint', head(dir));
     ok(dir, 'stage', 'set', 'done');
@@ -94,7 +92,8 @@ test('a request along the way: the builder\'s steps leave every proof alone, a c
     commitFile(dir, 'app.txt', 'the date is printed\n');
     ok(dir, 'stage', 'set', 'accept');
     prove(dir, IDS);
-    ok(dir, 'stage', 'set', 'done');
+    for (const doc of ['README.md', 'docs/guide/start.md', 'docs/screen.png']) commitFile(dir, doc, 'explained\n');
+    ok(dir, 'stage', 'set', 'done'); // documentation alone takes no proof back
   });
 });
 
@@ -224,8 +223,8 @@ test('recovery path: a proof whose evidence was deleted is demoted, and done wai
   });
 });
 
-test('stale path: a change to saved files after the proof, tests and docs included, makes done refuse until it is proven again', () => {
-  for (const rel of ['src/app.js', 'docs/guide.md']) {
+test('stale path: a change to saved files after the proof, documentation aside, makes done refuse until it is proven again', () => {
+  for (const rel of ['src/app.js', 'docs/site.js', 'src/README.md', 'requirements.txt']) {
     withProject((dir) => {
       ready(dir, IDS);
       prove(dir, IDS);
