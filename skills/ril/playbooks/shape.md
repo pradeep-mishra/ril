@@ -17,14 +17,14 @@
 
 - Read what they gave, and a worker's report on any code; never ask what that answers. Open with: "Tell me everything you already have in mind, in any order: notes, links, files, examples you like."
 - **New project: in depth.** The most decisive first: the goal and who it is for; each main thing a person does, start to end; what is in, later and out; the data, how much, how many people; the look, with products they like or dislike and any brand or design system; technical needs (stack, where it runs, what it connects to, accounts, what exists already); sign-in, privacy, rules to follow; time or cost limits; what they would call a success; the settings, in one question: pace, depth, and whether they want a say in how it is built, how it looks, both or neither; autonomous: which stop-list actions they pre-approve, and whether building may start without waiting for their go.
-- **Feature or change: shorter.** What should be different and for whom, what must stay as it is, and each case the request leaves open. The settings stay as they are.
+- **Feature or change: shorter.** What should be different and for whom, what must stay as it is, and each case the request leaves open. The settings stay as they are, once asked.
 - **Bug: shortest.** What they did, saw and expected; the builder reproduces it before you ask more.
 - Every question carries your recommended answer and why, in a line. Up to four related ones at once, in the host's question tool. Follow up when an answer opens something new; stop when no answer left could change what gets built.
 - "I don't know" takes your recommendation. Close by playing back what you will build, what is out and what you decided for them; ask what is wrong or missing.
 
 ## Existing repo
 
-- Needs git and a clean tree, else say the fix and stop. Say in one line you are adopting it; the interview follows the worker's report. Work on branch `ril/<topic>`; never merge it, push or rewrite history. Say once that `ril init` adds its pointer to CLAUDE.md.
+- Needs git and a clean tree, else say the fix and stop. Say in one line you are adopting it; the interview follows the worker's report and, the first time, whatever the request, holds the settings question. Work on branch `ril/<topic>`; never merge it, push or rewrite history. Say once that `ril init` adds its pointer to CLAUDE.md.
 - A worker reads the repo and runs its tests once (a small change: only the area's); the intake adds how it runs, what CLAUDE.md, README and CI demand (owner rules), what is already decided and where, code and test style included, the area's paths, and baseline failures (noted, never fixed unasked).
 - Add to the owner's README and `.gitignore`, never replace them; never untrack their files.
 - Scenarios only for what you add or change; an old passing test that fails is a failed verdict. Ask first: migrations, dependency upgrades, CI, files outside the paths.
