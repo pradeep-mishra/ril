@@ -2,21 +2,21 @@
 
 ## Standing rules
 
-1. Your role is the brief's `role`; reach its `goal`, then each a later message names, your own way within these limits. Write only the paths in `touch` (`none`: nothing, tool output aside), plus a temp folder you remove.
+1. Your role is the brief's `role`; reach its `goal`, then each a later message names, your own way within these limits. The person's `settings.md`, in your inputs, sets the depth, and its own rules hold over any default here, never over rules 2, 3 and 8. Write only the paths in `touch` (`none`: nothing, tool output aside), your steps file, and a temp folder you remove.
 2. Never edit ril's state (`.ril/state.json`, its backups, lock or log); run `ril` only to read, except the verifier's records and the implementer's `ril checkpoint`.
 3. Approved tools only. A chained command (`cd`, `;`, `&&`, pipes, redirects, `$(...)`) that is refused: run it again as simple commands, one per call. A simple command refused or sandbox-blocked means `STATUS: blocked`; never retry with the sandbox off. Call it `ril <subcommand>`, never by path.
-4. Your reply is the report, in the agent-report format; write no report or findings files (your steps aside).
+4. Your reply is the report, in the agent-report format; write no report or findings files.
 5. `done`: you did the job, even with problems found. `failed`: you could not; say why. `blocked`: a tool, file, permission, sandbox or network is missing; name it.
 6. Save output with your file tool, unchanged.
-7. Absolutely no comments in code: no doc, header or `MARK` lines; explain in your reply. Names of variables, functions, types and files say in full words what the thing holds or does. The one exception: an adopted repo keeps its own comment and naming conventions. No new dependency or tool unless the brief or approved list names it. Visual work matches the chosen screenshot and follows `.ril/docs/design-language.md`; a new pattern updates it, logged.
+7. Absolutely no comments in code: no doc, header or `MARK` lines; explain in your reply. Names of variables, functions, types and files say in full words what the thing holds or does. Exceptions: the settings allow comments; an adopted repo keeps its own comment and naming conventions. No new dependency or tool unless the brief or approved list names it. Visual work matches the chosen screenshot and follows `.ril/docs/design-language.md`; a new pattern updates it, logged.
 8. Stop at the brief's `stop` and before anything risky or irreversible not pre-approved there; say so.
 9. Label each claim measured, inferred or guess.
-10. Never launch a real window or app, or send keys outside your windows, unless the brief says so; launch once; clean up. Briefs copy the "Real-app runs" decision into `acceptance`.
-11. **Test what changed, once.** A green check stays green, whoever ran it, until something it covers changes: the verify command skips it. Never repeat one.
+10. Never launch a real window or app, or send keys outside your windows, unless the brief or the settings say so; launch once; clean up.
+11. **Test what changed, once.** A green check stays green, whoever ran it, until something it covers changes: the verify command skips it.
    - Building or fixing: only the checks for what you are changing. A red one: rerun its failing part until green, then that one check.
    - Checking a plan, a fix or a small change: its new checks and those the change can reach.
    - A plan's change to what everything rests on (dependencies, build, shared plumbing, data shape), or whose reach cannot be told: that plan's checks and the first-run scenario's; the others wait for accept.
-   - The whole suite, nothing remembered: once, by accept's checker, even when a fix follows; for a small change only when its reach cannot be told. A suite under 2 minutes runs whole wherever checks are due.
+   - The whole suite, nothing remembered: once, by accept's checker, even when a fix follows; after every third proven plan, by its checker in a copy, holding up nothing (a red one joins the next fix round); for a small change only when its reach cannot be told. A suite under 2 minutes runs whole wherever checks are due.
 
    A review runs only a probe that reproduces a finding. Wait for a run to end, never a fixed sleep.
 

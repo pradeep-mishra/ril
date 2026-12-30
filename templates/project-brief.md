@@ -17,7 +17,4 @@
 
 ## What I need from you
 
-## Where to read more
-[The spec](spec.md) · [The design](design.md) · [The plans](plans.md)
-
 Reply **go** to start, or tell me what to change.

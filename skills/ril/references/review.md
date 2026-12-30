@@ -11,7 +11,7 @@ Never the author: a fresh reviewer attacks documents and screens; built code, th
 ## Brief
 
 - `inputs`: the artifact and the spec (the intake when it reviews the spec; for built code also the design documents and what the proof needs), never the author's reply or another's review.
-- `acceptance`: the LIGHT or FULL line verbatim, and "Report every finding in this one pass; never stop at the first must-fix"; RESULT starts `must-fix: N, noted: M`.
+- `acceptance`: the LIGHT or FULL line verbatim, and "Report every finding in this one pass"; RESULT starts `must-fix: N, noted: M`.
 - Ask: Could this pass while the product is broken? Its builder wrote the tests: is one loosened, hollow or missing (must-fix)? What input, empty state or repeat breaks it? What promise is missed? What is too complex? Does any name hide what the thing holds or does? What would a person expect from a finished version that is missing? A visual surface: does it follow `.ril/docs/design-language.md` and pass the visual floor? Missing or ignored is must-fix. So is any added comment (worker rule 7).
 
 ## Rounds

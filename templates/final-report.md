@@ -12,7 +12,7 @@
 |---------|-------------|----------|-----------|----------|
 
 ## What is not covered
-- How it was verified:
+- How it was verified, and at what depth:
 - Assumptions:
 - Left out (existing code RIL did not prove):
 - Before going live (from design.md):
