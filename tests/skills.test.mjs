@@ -75,7 +75,7 @@ test('agent-report has STATUS, RESULT, EVIDENCE and NEXT', () => {
 test('settings: the template and the router name the same settings and values', () => {
   const { text } = readFile('templates/settings.md');
   const router = readFile('skills/ril/SKILL.md').body.split('**Settings**')[1].split('**Questions never stop')[0];
-  assert.deepEqual(keys(text, /^([A-Z][a-z ]+): \S/gm), ['Mode', 'Pace', 'Depth', 'Your say', 'Worker model']);
+  assert.deepEqual(keys(text, /^([A-Z][a-z ]+): \S/gm), ['Mode', 'Pace', 'Depth', 'Your say', 'Worker model', 'Comments in code']);
   const explained = text.split('## What each one means')[1];
   assert.deepEqual(keys(router, /^- ([A-Z][a-z ]+)\. /gm), [...keys(text, /^([A-Z][a-z ]+): \S/gm), 'Your own rules']);
   for (const [, value] of explained.matchAll(/`([^`]+)`/g)) assert.ok(router.includes(`\`${value}\``), `the router does not name ${value}`);
