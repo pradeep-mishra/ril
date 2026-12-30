@@ -28,7 +28,7 @@ Each plan becomes a feature that works for a person on the real product, meets e
   - Steady: when a plan goes to its checker, the next starts, from that version if it rests on it; at most two open. Fast: every plan that rests on nothing unproven and shares no area with an open one, as the computer carries; heavy runs take turns.
   - A built plan goes to its checker before a new one starts. The checker reviews in the copy.
   - Then the builder joins, one plan at a time: the project's branch into the copy, what the join can reach green, the copy's branch into the project folder, `ril checkpoint --seal`, copy removed. Proof is recorded only there, the folder standing still.
-  - Before a copy is removed: anything in a `.ril/` of its own moves to the project's, since git neither shows nor keeps it.
+  - **Before a copy is removed**: anything in a `.ril/` of its own moves to the project's, since git neither shows nor keeps it.
   - A plan set aside before its join is not joined: its work committed on its branch, which stays, its copy removed, what rests on it replanned.
 - **First look**, after each verified plan that changes what a person sees or calls: the implementer leaves that saved version ready to try under `.ril/try/`, built as the kit launches it and replaced each time. Tell the person how to run it and what to try, show each real screen's saved screenshot beside its chosen one and what the walk noted, and ask what looks, feels or works wrong (`ril gate park look-plan-<n> ...`). A remark is a request.
 - **Requests** along the way: what a person would notice becomes a criterion (`ril scenario update <id> --criterion "<whole new text>" --force "<their words>"`). If it touches:
