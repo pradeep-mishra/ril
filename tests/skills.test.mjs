@@ -11,7 +11,7 @@ import { headings, helpGroups, readFile, repoRoot, rilCommandsIn } from './helpe
 // Structure only: the shape of the router, playbooks, worker files and templates, and that what they name exists. Wording is not pinned.
 const TEMPLATES = ['agent-brief', 'agent-report', 'spec', 'project-brief', 'feature-map', 'stop-report', 'verify', 'final-report', 'design', 'settings'].map((n) => `templates/${n}.md`);
 const PLAYBOOKS = ['shape', 'design', 'accept', 'build', 'prove', 'prototype'].map((n) => `skills/ril/playbooks/${n}.md`);
-const DIRECTION = ['skills/ril/SKILL.md', ...PLAYBOOKS, ...['review', 'design-sources', 'proof-kit'].map((n) => `skills/ril/references/${n}.md`), 'skills/ril/worker-rules.md', 'agents/ril-agent.md', 'principles.md', ...TEMPLATES];
+const DIRECTION = ['skills/ril/SKILL.md', ...PLAYBOOKS, ...['review', 'design-sources', 'proof-kit', 'upgrade'].map((n) => `skills/ril/references/${n}.md`), 'skills/ril/worker-rules.md', 'agents/ril-agent.md', 'principles.md', ...TEMPLATES];
 const keys = (text, re) => [...text.matchAll(re)].map((m) => m[1]);
 const inTempProject = (fn) => {
   const p = tmpProject();
