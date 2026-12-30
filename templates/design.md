@@ -31,7 +31,7 @@
 
 ## Checks
 - Scope: <which checks a change to each piece can reach; what everything rests on.>
-- Static: types, lint, format, unused code, module boundaries, no comments, keys and passwords, libraries with known holes.
+- Static: types, lint, format, unused code, module boundaries, no comments (unless the settings or the repo's own style allow them), keys and passwords, libraries with known holes.
 - Verify command: <one command: what changed, or everything; prints its check count>.
 
 ## Before going live
