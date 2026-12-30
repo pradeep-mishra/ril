@@ -137,3 +137,7 @@ Every rule the R3 rewrite removed, where it was, and why. Reasons: duplicate, wo
 | The whole suite at the self-run and whenever a change touches shared code or its reach is unknown | worker-rules.md | owner's cut: once, at accept |
 | The recheck after a stop; the kit's Doctor section | playbooks/prove.md, templates/verify.md | owner's cut: nothing changed since the last saved version |
 | "Real-app batches follow rule 11" in the router; "The verifiers' runs cover each design.md check" ; "Never ask again" on real-app runs | ril SKILL.md, playbooks/build.md, design.md | duplicate; worker rule 10, design's done line and "ask once" say it |
+| "Taste is not a pass" (its checkable parts stay in the visual floor) | references/proof-kit.md | against the owner's wish that beauty is judged and lifted (run log 2026-12-30) |
+| Every screen drawn, two options each, before the first build | playbooks/design.md, prototype.md | owner's cut: each plan's screens just before it is built, one option for a routine screen |
+| The secrets scan in accept's review | playbooks/accept.md | moved: at every save, in proof-kit's "Always" |
+| The list of which stage calls which guide; "use the pre-approvals", "do all work that does not need it"; the brief's links | ril SKILL.md, templates/project-brief.md | duplicate; the playbooks, the stop list and the limit on ending a reply say it |

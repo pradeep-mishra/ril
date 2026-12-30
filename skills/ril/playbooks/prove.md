@@ -12,10 +12,10 @@ Someone who did not build it is convinced, by evidence from the real product, th
 
 ## Verify (each plan, a small change, accept)
 
-- At saved version V the checker gets the spec, `verify.md` and the feature maps, started once `ril ledger ready <scenario> <V> --verifier <agent id>` prints READY for each scenario it will record.
+- At saved version V in the project folder (after its join) the checker gets the spec, `verify.md` and the feature maps, started once `ril ledger ready <scenario> <V> --verifier <agent id>` prints READY for each scenario it will record.
 - It runs only what worker rule 11 asks for. A green check that its review found honest and that observes a criterion as a person would is its proof, never driven again. A red one, a difference, or a sealed test loosened (it reads each change) is a failed verdict.
-- It drives only the rest: what no such check covers, each changed screen in the real app, and the break-it pass over what changed; for a costly promise, once, also a deliberate break in a throwaway copy that its check must catch.
-- It records every scenario of the plan, whatever the review or a check found: `ril ledger record <scenario> <V> <proven-<method>|failed|blocked> --evidence <file> --verifier <agent id> --review <clean|risks> --checks <n>` (`risks`: a disputed must-fix, accepted). At accept and after a small change it records all scenarios, those no change since can reach from their last green run.
+- It drives only the rest: what no such check covers, each changed screen in the real app, proof-kit's "Always" over what changed; for a costly promise, once, also a deliberate break in a throwaway copy that its check must catch.
+- It records every scenario of the plan, failed ones too: `ril ledger record <scenario> <V> <proven-<method>|failed|blocked> --evidence <file> --verifier <agent id> --review <clean|risks> --checks <n>` (`risks`: a disputed must-fix, accepted). At accept and after a small change it records all scenarios, those no change since can reach from their last green run.
 
 ## Until it holds
 

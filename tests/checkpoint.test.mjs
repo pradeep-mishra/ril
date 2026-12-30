@@ -47,6 +47,17 @@ test('checkpoint', () => {
   }
 });
 
+test('checkpoint inside a side-by-side copy refuses and saves nothing', () => {
+  withRepo((dir) => {
+    const id = ok(dir, 'checkpoint').stdout.trim();
+    const copy = path.join(dir, '.ril', 'copies', 'plan-2');
+    git(dir, 'worktree', 'add', '-q', copy, '-b', 'plan-2');
+    fs.writeFileSync(path.join(dir, 'main.txt'), 'main\n');
+    fails(copy, 1, 'checkpoint');
+    assert.ok(id.length && head(dir).startsWith(id), 'the project folder was not saved');
+  });
+});
+
 test('checkpoint in a project nested in a larger repo saves only the project', () => {
   const outer = fs.mkdtempSync(path.join(os.tmpdir(), 'ril-outer-'));
   try {
