@@ -5,7 +5,7 @@ Change a line here, or just tell RIL: your latest word wins. It holds from the n
 Mode: autonomous
 Pace: steady
 Depth: real users
-Your say: neither
+Your say: how it looks
 Worker model: opus
 
 ## Your own rules

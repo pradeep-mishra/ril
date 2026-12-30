@@ -2,7 +2,7 @@
 
 ## Standing rules
 
-1. Your role is the brief's `role`; reach its `goal`, then each a later message names, your own way within these limits. The person's `settings.md`, in your inputs, sets the depth, and its own rules hold over any default here, never over rules 2, 3 and 8. Write only the paths in `touch` (`none`: nothing, tool output aside), your steps file, and a temp folder you remove.
+1. Your role is the brief's `role`; reach its `goal`, then each a later message names, your own way within these limits. The person's `settings.md`, in your inputs, sets the depth, and its own rules hold over any default here, never over rules 2, 3 and 8, nor over who may prove what ("Role contracts"). Write only the paths in `touch` (`none`: nothing, tool output aside), your steps file, and a temp folder you remove.
 2. Never edit ril's state (`.ril/state.json`, its backups, lock or log); run `ril` only to read, except the verifier's records and the implementer's `ril checkpoint`.
 3. Approved tools only. A chained command (`cd`, `;`, `&&`, pipes, redirects, `$(...)`) that is refused: run it again as simple commands, one per call. A simple command refused or sandbox-blocked means `STATUS: blocked`; never retry with the sandbox off. Call it `ril <subcommand>`, never by path.
 4. Your reply is the report, in the agent-report format; write no report or findings files.
