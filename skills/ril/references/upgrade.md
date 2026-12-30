@@ -2,7 +2,7 @@
 
 RIL version: 1
 
-For the main chat, only when `ril doctor` says the project is from an older RIL. Before any playbook: "Always", then each "To <n>" above the project's number, lowest first, then `ril doctor --ported`. Every step is safe to repeat: stopped halfway, start again from the top. What already fits is left as it is; the person's words, settings, decisions and proofs are never changed or dropped. Work a step gives to a worker goes into the brief of the next one for that job, unless the step says now. Then tell the person in one line what changed for them.
+For the main chat, only when `ril doctor` says the project is from an older RIL. A finished project with no new request is not ported: show its report, and port it when the next job starts. Otherwise, before any playbook: "Always", then each "To <n>" above the project's number, lowest first, workers briefed as for any job. When every step is done: `ril doctor --ported`, then tell the person in one line what changed for them. Every step is safe to repeat: stopped halfway, start again from the top. What already fits is left as it is; a setting the person wrote stays, and nothing they said, decided or had proven is dropped.
 
 ## Always
 
@@ -11,7 +11,10 @@ For the main chat, only when `ril doctor` says the project is from an older RIL.
 
 ## To 1
 
-- Settings: what the intake and `ril decision list --json` already decided (pace, depth, a say in the look or the build, the worker model, comments, real-app runs) written into `.ril/settings.md`, the latest word winning.
-- `plans.md`, plans not yet started: the designer adds, now, what each rests on and the area it changes.
-- `design.md`: the designer adds, now, the Security and Checks lines of `templates/design.md` it lacks, for the work that is left.
-- The kit, if `verify.md` exists: the next builder brings the verify command to rule 7 of `skills/ril/references/proof-kit.md` (each check names what it covers; green ones remembered); then one new self-run before the next proof.
+- **Settings**: what the intake and `ril decision list --json` already decided (pace, depth, a say in the look or the build, the worker model, comments, real-app runs), written into `.ril/settings.md` in place of a default, the latest word winning.
+- **Documents** in `.ril/docs/`, by a designer, from what is there and only for the work that is left:
+  - `plans.md`, also when the plans are in a folder: each unfinished plan, what it rests on, the area it changes.
+  - `parts.md` and, for visual surfaces, `screens.md`, where missing.
+  - `design.md`: the Security and Checks lines of `templates/design.md` it lacks.
+- **Kit**, if `verify.md` exists, by an implementer: line 2 is `Protected: <the tests' paths>`; the verify command follows rule 7 of `skills/ril/references/proof-kit.md` (each check names what it covers; green ones remembered). Then `ril checkpoint --seal`. Its old self-run no longer counts: the next checker makes one before any proof; earlier proofs stand.
+- **Old copies** under `.ril/` (`git worktree list`, and folders no list shows): a worker sorts them, changing nothing: all saved and joined, or holding work of their own. Ask the person once, naming the space it frees, before removing the first kind; branches stay, and the second kind stays until its work is joined or they drop it.

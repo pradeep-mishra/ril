@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { repoRoot, ril } from './helpers/ril.mjs';
 import { inTmp } from './helpers/tmp.mjs';
+import { proveS1 } from './helpers/recovery.mjs';
+import { git, head, withRepo } from './helpers/repo.mjs';
 import { load, mutate, statePath } from '../lib/store.mjs';
 import { rilVersion } from '../lib/safe-fs.mjs';
 
@@ -61,6 +63,20 @@ test('a project from a newer RIL: asks for the update and changes nothing', () =
   });
 });
 
+test('a changed permissions file is not a change to the product: proofs stand and it blocks no check', () => {
+  withRepo((dir) => {
+    proveS1(dir);
+    const file = path.join(dir, '.claude', 'settings.json');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, '{}');
+    run(dir, 0, 'ledger', 'ready', 'S1', head(dir), '--verifier', 'V1');
+    git(dir, 'add', '-A');
+    git(dir, 'commit', '-qm', 'permissions');
+    run(dir, 0, 'stage', 'set', 'accept', '--force', 'test');
+    run(dir, 0, 'stage', 'set', 'done');
+  });
+});
+
 test('the guide holds porting steps only: Always, then rising numbers up to the current one', () => {
   const titles = [...fs.readFileSync(path.join(repoRoot, GUIDE), 'utf8').matchAll(/^## (.*)$/gm)].map((m) => m[1]);
   assert.equal(titles.shift(), 'Always');
@@ -69,9 +85,9 @@ test('the guide holds porting steps only: Always, then rising numbers up to the 
 });
 
 test('the number goes up whenever RIL differs from the published one', (t) => {
-  const git = (...args) => spawnSync('git', args, { cwd: repoRoot, encoding: 'utf8' });
-  if (git('rev-parse', '--verify', '--quiet', 'origin/main').status !== 0) return t.skip('no published version to compare with');
-  const same = git('diff', '--quiet', 'origin/main', '--', 'skills', 'templates', 'agents', 'principles.md', 'lib', 'bin').status === 0;
-  const published = Number(/^RIL version: (\d+)$/m.exec(git('show', `origin/main:${GUIDE}`).stdout)?.[1] ?? 0);
+  const here = (...args) => spawnSync('git', args, { cwd: repoRoot, encoding: 'utf8' });
+  if (here('rev-parse', '--verify', '--quiet', 'origin/main').status !== 0) return t.skip('no published version to compare with');
+  const same = here('diff', '--quiet', 'origin/main', '--', 'skills', 'templates', 'agents', 'principles.md', 'lib', 'bin').status === 0;
+  const published = Number(/^RIL version: (\d+)$/m.exec(here('show', `origin/main:${GUIDE}`).stdout)?.[1] ?? 0);
   assert.ok(same ? current === published : current > published, `RIL changed but its number is still ${current}: raise "RIL version" in ${GUIDE}, adding a "To" section only if an older .ril/ needs a step`);
 });
