@@ -94,7 +94,7 @@ Your folder gets `.ril/` (state, documents, evidence), a permissions file for th
 
 Close the window, lose the machine, crash: open Claude Code in the same folder and type `/ril`.
 If RIL itself was updated since, it brings the project up to the new version first, keeping your settings, decisions and proofs; if the project was last used with a newer RIL, it asks you to update.
-RIL checks the project, repairs what is safe, tells you what happened, and continues. Proven work is not redone.
+RIL checks the project, repairs what is safe, removes working copies it no longer needs (their saved work stays), tells you what happened, and continues. Proven work is not redone.
 
 ## What is in the repo
 
