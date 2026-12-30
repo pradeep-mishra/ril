@@ -24,7 +24,7 @@
 
 ## Existing repo
 
-- Needs git and a clean tree, else say the fix and stop. Say in one line you are adopting it; the interview follows the worker's report and, the first time, whatever the request, holds the settings question. Work on branch `ril/<topic>`; never merge it, push or rewrite history. Say once that `ril init` adds its pointer to CLAUDE.md.
+- Needs git and a clean tree, else say the fix and stop. Say in one line you are adopting it; the interview follows the worker's report and, the first time, whatever the request, holds the settings question; if the code has comments, also whether new code may (default: none). Work on branch `ril/<topic>`; never merge it, push or rewrite history. Say once that `ril init` adds its pointer to CLAUDE.md.
 - A worker reads the repo and runs its tests once (a small change: only the area's); the intake adds how it runs, what CLAUDE.md, README and CI demand (owner rules), what is already decided and where, code and test style included, the area's paths, and baseline failures (noted, never fixed unasked).
 - Add to the owner's README and `.gitignore`, never replace them; never untrack their files.
 - Scenarios only for what you add or change; an old passing test that fails is a failed verdict. Ask first: migrations, dependency upgrades, CI, files outside the paths.

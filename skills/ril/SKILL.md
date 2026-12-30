@@ -39,6 +39,7 @@ The idea becomes working software, every promise in its spec proven on the real 
 - Depth. `personal`, `real users` or `production`: how hard checks try, never whether they run (proof-kit's "Always"). Raised: what is already proven is held to it at accept.
 - Your say. `how it is built`, `how it looks`, `both` or `neither`: the choices that wait for the person; the rest are yours.
 - Worker model. `opus` at `high`, at `medium` for write-ups (README, reports), or the model they name; never Fable or Mythos unless named there.
+- Comments in code. `none`, strictly, whatever style an adopted repo has, or `allowed`: only the person's own word changes it.
 - Your own rules. Each changes the default it speaks of, nothing else. Two that contradict: ask once. One that lets a builder prove its own work: say that it cannot count as proof, and offer to drop that check instead, reported as not proven.
 
 **Questions never stop the work.** Ask, log your pick as the decision and go on with it at once; a different answer later is a request. Only these wait: the interview, the stop list, what a playbook says to ask first, the go, guided's sign-offs and questions, the choices "Your say" gives them, and what only they can supply; meanwhile do all work that does not need it. A pick never drops or loosens a promise.
