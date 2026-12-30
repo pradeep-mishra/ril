@@ -7,7 +7,7 @@ Each plan becomes a feature that works for a person on the real product, meets e
 ## What the implementer gets
 
 - One fresh implementer per plan (unit the plan, `touch` the project or its copy), kept for its fixes.
-- `inputs`: `plans.md`, `spec.md`, `design.md`, `verify.md`, `proof-kit.md` and the chosen screenshots. `acceptance`: the criteria of the plan's scenarios, the limits below and the "Real-app runs" decision, nothing else.
+- `inputs`: `plans.md`, `spec.md`, `design.md`, `verify.md`, `proof-kit.md` and the chosen screenshots. `acceptance`: the criteria of the plan's scenarios and the limits below, nothing else.
 - Free: the plan, the order, the slices, patterns and structure inside a piece, how each criterion is tested, reshaping code. It brings today's best practice for the stack, looked up when unsure, fitted to the project.
 
 ## Limits

@@ -17,6 +17,19 @@ const END = '<!-- ril:managed:end -->';
 const LINE =
   'This project is managed by RIL. For any request about this project (continue, fix, change, status), start with the RIL front door (/ril); it re-reads .ril/ state.';
 
+test('settings: init makes the file with the mode; doctor makes it for an older project; an edited one is never touched', () => {
+  withProject((dir) => {
+    const file = path.join(dir, '.ril', 'settings.md');
+    assert.match(fs.readFileSync(file, 'utf8'), /^Mode: guided$/m);
+    fs.rmSync(file);
+    assert.equal(ril(dir, 'doctor').code, 1);
+    assert.match(ril(dir, 'doctor', '--fix', '--quiet').stdout, /settings/);
+    fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('Mode: guided', 'Mode: autonomous'));
+    for (const args of [['doctor', '--fix'], ['init']]) assert.doesNotMatch(ril(dir, ...args).stdout, /settings/);
+    assert.match(fs.readFileSync(file, 'utf8'), /^Mode: autonomous$/m);
+  }, '--mode', 'guided');
+});
+
 test('init creates state, folders and the routing blocks, takes a name and a mode, and rejects a bad mode', () => {
   withProject((dir) => {
     const state = JSON.parse(fs.readFileSync(statePath(dir), 'utf8'));

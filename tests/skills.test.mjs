@@ -9,7 +9,7 @@ import { kitHash, kitTrust } from '../lib/proof.mjs';
 import { headings, helpGroups, readFile, repoRoot, rilCommandsIn } from './helpers/skills.mjs';
 
 // Structure only: the shape of the router, playbooks, worker files and templates, and that what they name exists. Wording is not pinned.
-const TEMPLATES = ['agent-brief', 'agent-report', 'spec', 'project-brief', 'feature-map', 'stop-report', 'verify', 'final-report', 'design'].map((n) => `templates/${n}.md`);
+const TEMPLATES = ['agent-brief', 'agent-report', 'spec', 'project-brief', 'feature-map', 'stop-report', 'verify', 'final-report', 'design', 'settings'].map((n) => `templates/${n}.md`);
 const PLAYBOOKS = ['shape', 'design', 'accept', 'build', 'prove', 'prototype'].map((n) => `skills/ril/playbooks/${n}.md`);
 const DIRECTION = ['skills/ril/SKILL.md', ...PLAYBOOKS, ...['review', 'design-sources', 'proof-kit'].map((n) => `skills/ril/references/${n}.md`), 'skills/ril/worker-rules.md', 'agents/ril-agent.md', 'principles.md', ...TEMPLATES];
 const keys = (text, re) => [...text.matchAll(re)].map((m) => m[1]);
@@ -70,6 +70,19 @@ test('brief template has the ten fields in order and, filled, passes the brief c
 
 test('agent-report has STATUS, RESULT, EVIDENCE and NEXT', () => {
   assert.deepEqual(keys(readFile('templates/agent-report.md').text, /^([A-Z]+):/gm), ['STATUS', 'RESULT', 'EVIDENCE', 'NEXT']);
+});
+
+test('settings: the template and the router name the same settings and values', () => {
+  const { text } = readFile('templates/settings.md');
+  const router = readFile('skills/ril/SKILL.md').body.split('**Settings**')[1].split('**Questions never stop')[0];
+  assert.deepEqual(keys(text, /^([A-Z][a-z ]+): \S/gm), ['Mode', 'Pace', 'Depth', 'Your say', 'Worker model']);
+  const explained = text.split('## What each one means')[1];
+  assert.deepEqual(keys(router, /^- ([A-Z][a-z ]+)\. /gm), [...keys(text, /^([A-Z][a-z ]+): \S/gm), 'Your own rules']);
+  for (const [, value] of explained.matchAll(/`([^`]+)`/g)) assert.ok(router.includes(`\`${value}\``), `the router does not name ${value}`);
+  for (const [, key, value] of text.matchAll(/^([A-Z][a-z ]+): (\S.*)$/gm)) {
+    const line = explained.split('\n').find((l) => l.startsWith(`- ${key}: `));
+    assert.ok(line?.includes(`\`${value}\``), `the default of ${key} (${value}) is not one of its explained values`);
+  }
 });
 
 test('spec template imports clean', () => {

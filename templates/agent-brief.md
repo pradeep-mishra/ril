@@ -4,6 +4,7 @@ unit: <the plan, scenario or stage>
 goal: <one line: the outcome>
 inputs:
 - <absolute path of a file to read>
+- <project folder>/.ril/settings.md
 - <plugin folder>/templates/agent-report.md
 acceptance:
 - <a checkable condition, copied, never loosened>
